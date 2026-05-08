@@ -1,0 +1,4167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Interview Prep — Lead Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2535;
+    --bg4: #252d40;
+    --border: #2a3348;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --accent: #f59e0b;
+    --accent2: #3b82f6;
+    --accent3: #10b981;
+    --red: #ef4444;
+    --purple: #a78bfa;
+    --code-bg: #1a1f2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; }
+  
+  /* Header */
+  .header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  .logo { font-size: 1.1rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
+  .logo span { color: var(--text); }
+  .search-box { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: .4rem .8rem; color: var(--text); font-family: 'Syne', sans-serif; font-size: .85rem; width: 220px; outline: none; }
+  .search-box:focus { border-color: var(--accent); }
+  .search-box::placeholder { color: var(--muted); }
+
+  /* Tab navigation */
+  .tab-nav { background: var(--bg2); border-bottom: 1px solid var(--border); position: sticky; top: 57px; z-index: 99; overflow-x: auto; scrollbar-width: none; }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-nav-inner { display: flex; gap: 0; max-width: 1200px; margin: 0 auto; padding: 0 1rem; min-width: max-content; }
+  .tab-btn { padding: .75rem 1.1rem; font-size: .82rem; font-weight: 600; font-family: 'Syne', sans-serif; cursor: pointer; border: none; background: transparent; color: var(--muted); border-bottom: 2px solid transparent; transition: all .2s; white-space: nowrap; letter-spacing: .03em; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Main layout */
+  .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Section heading */
+  .section-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin: 1.5rem 0 .75rem; padding-left: .25rem; }
+  .section-label:first-child { margin-top: 0; }
+
+  /* Badge */
+  .badge { display: inline-block; font-size: .65rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; letter-spacing: .05em; vertical-align: middle; margin-left: 8px; }
+  .badge-red { background: rgba(239,68,68,.15); color: #f87171; }
+  .badge-amber { background: rgba(245,158,11,.15); color: #fbbf24; }
+  .badge-blue { background: rgba(59,130,246,.15); color: #60a5fa; }
+  .badge-green { background: rgba(16,185,129,.15); color: #34d399; }
+  .badge-purple { background: rgba(167,139,250,.15); color: #c4b5fd; }
+
+  /* Accordion */
+  .accordion { border: 1px solid var(--border); border-radius: 10px; margin-bottom: .6rem; overflow: hidden; transition: box-shadow .2s; }
+  .accordion:hover { box-shadow: 0 0 0 1px var(--border); }
+  .accordion-header { display: flex; align-items: center; justify-content: space-between; padding: .9rem 1.1rem; cursor: pointer; background: var(--bg2); user-select: none; }
+  .accordion-header:hover { background: var(--bg3); }
+  .accordion-title { font-size: .9rem; font-weight: 600; display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
+  .accordion-arrow { color: var(--muted); font-size: .8rem; transition: transform .25s; flex-shrink: 0; }
+  .accordion.open .accordion-arrow { transform: rotate(180deg); }
+  .accordion-body { display: none; background: var(--bg); border-top: 1px solid var(--border); }
+  .accordion.open .accordion-body { display: block; }
+  .accordion-content { padding: 1.25rem 1.1rem; }
+
+  /* Content blocks */
+  .def-block { background: var(--bg3); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: .85rem 1rem; margin-bottom: 1rem; font-size: .88rem; line-height: 1.7; color: var(--text); }
+  .def-block strong { color: var(--accent); }
+  .explain-block { font-size: .87rem; line-height: 1.8; color: #b0bac8; margin-bottom: 1rem; }
+  .explain-block strong { color: var(--text); }
+  .explain-block ul { margin: .5rem 0 .5rem 1.25rem; }
+  .explain-block ul li { margin-bottom: .3rem; }
+  .code-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; margin-bottom: .35rem; margin-top: .85rem; }
+  pre { border-radius: 8px; overflow: auto; font-size: .8rem !important; line-height: 1.6 !important; margin-bottom: .85rem; }
+  pre code { font-family: 'JetBrains Mono', monospace !important; font-size: .8rem !important; }
+  .hljs { background: var(--code-bg) !important; padding: 1rem !important; }
+  .tip-box { background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.25); border-radius: 8px; padding: .75rem 1rem; font-size: .83rem; color: #93c5fd; margin-top: .75rem; line-height: 1.6; }
+  .tip-box::before { content: '💡 '; }
+  .warn-box { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.25); border-radius: 8px; padding: .75rem 1rem; font-size: .83rem; color: #fbbf24; margin-top: .75rem; line-height: 1.6; }
+  .warn-box::before { content: '⚠️ '; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+  h4 { font-size: .82rem; font-weight: 700; color: var(--accent2); margin: 1rem 0 .4rem; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* Search highlight */
+  .search-hidden { display: none !important; }
+  mark { background: rgba(245,158,11,.3); color: var(--accent); border-radius: 2px; padding: 0 2px; }
+
+  /* Progress tracker */
+  .progress-bar-wrap { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: .85rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .progress-info { flex: 1; min-width: 200px; }
+  .progress-title { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+  .progress-track { background: var(--bg4); border-radius: 4px; height: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent3)); border-radius: 4px; transition: width .4s; }
+  .progress-count { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .search-box { width: 100%; }
+    .accordion-title { font-size: .82rem; }
+    .badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">Frontend<span>Prep</span> <span style="color:var(--muted);font-size:.75rem;font-weight:400">Lead Engineer Interview Guide</span></div>
+    <input class="search-box" type="text" placeholder="Search topics..." id="searchInput" oninput="handleSearch(this.value)">
+  </div>
+</div>
+
+<div class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" onclick="switchTab('js', this)">JavaScript</button>
+    <button class="tab-btn" onclick="switchTab('ts', this)">TypeScript</button>
+    <button class="tab-btn" onclick="switchTab('react', this)">React</button>
+    <button class="tab-btn" onclick="switchTab('node', this)">Node.js</button>
+    <button class="tab-btn" onclick="switchTab('system', this)">System Design</button>
+    <button class="tab-btn" onclick="switchTab('css', this)">CSS</button>
+    <button class="tab-btn" onclick="switchTab('cicd', this)">CI/CD & Cloud</button>
+    <button class="tab-btn" onclick="switchTab('lead', this)">Leadership</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<div id="tab-js" class="tab-content active">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">JavaScript — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="js-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="js-count">0 / 9 read</div>
+  </div>
+
+  <div class="section-label">Core Concepts — Must Know Cold</div>
+
+  <!-- 1. Closures -->
+  <div class="accordion" id="acc-js-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Closures &amp; Scope <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> A closure is a function that <strong>remembers the variables from its outer (lexical) scope</strong> even after that outer function has finished executing. JavaScript uses <strong>lexical scoping</strong> — scope is determined by where the function is written, not where it is called.</div>
+
+        <div class="explain-block">
+          <strong>How it works:</strong> When a function is created, it captures a reference to its enclosing scope (not a copy). This means even after the outer function returns, the inner function can still read and modify those variables.
+          <ul>
+            <li><strong>var</strong> — function scoped, hoisted to top of function, initialized as <code>undefined</code></li>
+            <li><strong>let / const</strong> — block scoped, hoisted but NOT initialized (Temporal Dead Zone)</li>
+            <li><strong>Hoisting</strong> — declarations are moved to top of scope during compile phase</li>
+          </ul>
+        </div>
+
+        <div class="code-label">Example 1 — Basic Closure</div>
+        <pre><code class="language-javascript">function makeCounter() {
+  let count = 0; // This variable is "closed over"
+  return {
+    increment() { count++; },
+    decrement() { count--; },
+    getCount()  { return count; }
+  };
+}
+
+const counter = makeCounter();
+counter.increment();
+counter.increment();
+counter.increment();
+console.log(counter.getCount()); // 3
+
+// count is NOT accessible from outside
+console.log(count); // ReferenceError</code></pre>
+
+        <div class="code-label">Example 2 — Classic Interview Trap (var in loop)</div>
+        <pre><code class="language-javascript">// WRONG — all callbacks share the same 'i' variable
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100); // prints 3, 3, 3
+}
+
+// FIX 1 — use let (block scope, new binding per iteration)
+for (let i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100); // prints 0, 1, 2
+}
+
+// FIX 2 — IIFE to capture value
+for (var i = 0; i < 3; i++) {
+  ((j) => setTimeout(() => console.log(j), 100))(i); // 0, 1, 2
+}</code></pre>
+
+        <div class="code-label">Example 3 — Practical Use: Function Factory</div>
+        <pre><code class="language-javascript">function multiplier(factor) {
+  return (number) => number * factor; // closes over 'factor'
+}
+
+const double = multiplier(2);
+const triple = multiplier(3);
+
+console.log(double(5));  // 10
+console.log(triple(5));  // 15</code></pre>
+
+        <div class="code-label">Example 4 — Hoisting</div>
+        <pre><code class="language-javascript">console.log(x); // undefined (var is hoisted + initialized to undefined)
+var x = 5;
+
+console.log(y); // ReferenceError — Temporal Dead Zone
+let y = 10;
+
+// Function declarations are fully hoisted
+greet(); // "Hello!" — works!
+function greet() { console.log("Hello!"); }
+
+// Function expressions are NOT
+sayHi(); // TypeError: sayHi is not a function
+var sayHi = function() { console.log("Hi!"); };</code></pre>
+
+        <div class="tip-box">Interview tip: Closures are used in module pattern, memoization, event handlers, and partial application. Always explain "a function that retains access to its lexical scope."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. this -->
+  <div class="accordion" id="acc-js-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">this &amp; Execution Context <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> <code>this</code> refers to the object that is currently executing the function. The value of <code>this</code> is determined at <strong>call time</strong> (not at definition time) — except for arrow functions, which inherit <code>this</code> from their lexical enclosing scope.</div>
+
+        <div class="explain-block">
+          <strong>4 rules for this binding (in priority order):</strong>
+          <ul>
+            <li><strong>new binding</strong> — <code>new Fn()</code> creates a new object and binds it as <code>this</code></li>
+            <li><strong>Explicit binding</strong> — <code>call()</code>, <code>apply()</code>, <code>bind()</code> explicitly set <code>this</code></li>
+            <li><strong>Implicit binding</strong> — <code>obj.fn()</code> sets <code>this</code> to <code>obj</code></li>
+            <li><strong>Default binding</strong> — standalone call sets <code>this</code> to global (<code>undefined</code> in strict mode)</li>
+          </ul>
+        </div>
+
+        <div class="code-label">Example 1 — call, apply, bind</div>
+        <pre><code class="language-javascript">function greet(greeting, punctuation) {
+  return `${greeting}, ${this.name}${punctuation}`;
+}
+
+const user = { name: "Satendra" };
+
+// call — invoke immediately, args passed individually
+greet.call(user, "Hello", "!");   // "Hello, Satendra!"
+
+// apply — invoke immediately, args as array
+greet.apply(user, ["Hey", "."]);  // "Hey, Satendra."
+
+// bind — returns a NEW function with 'this' permanently bound
+const boundGreet = greet.bind(user);
+boundGreet("Hi", "?");            // "Hi, Satendra?"
+
+// Partial application with bind
+const sayHello = greet.bind(user, "Hello");
+sayHello("!!!");                  // "Hello, Satendra!!!"</code></pre>
+
+        <div class="code-label">Example 2 — Arrow vs Regular function this</div>
+        <pre><code class="language-javascript">const timer = {
+  name: "MyTimer",
+
+  // Regular function — 'this' is lost in callback
+  startWrong() {
+    setTimeout(function() {
+      console.log(this.name); // undefined — 'this' = window/undefined
+    }, 100);
+  },
+
+  // Arrow function — inherits 'this' from startCorrect's context
+  startCorrect() {
+    setTimeout(() => {
+      console.log(this.name); // "MyTimer" ✓
+    }, 100);
+  }
+};
+
+timer.startCorrect(); // "MyTimer"</code></pre>
+
+        <div class="code-label">Example 3 — this in Classes</div>
+        <pre><code class="language-javascript">class Button {
+  constructor(label) {
+    this.label = label;
+    // Bind in constructor to fix 'this' in event handlers
+    this.handleClick = this.handleClick.bind(this);
+  }
+
+  handleClick() {
+    console.log(`${this.label} clicked`);
+  }
+
+  // OR use arrow function class field (modern approach)
+  handleHover = () => {
+    console.log(`Hovering ${this.label}`); // 'this' always correct
+  }
+}
+
+const btn = new Button("Submit");
+document.addEventListener('click', btn.handleClick); // works correctly</code></pre>
+
+        <div class="warn-box">Arrow functions CANNOT be used as constructors. They also don't have their own <code>arguments</code> object or <code>prototype</code>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Async JS -->
+  <div class="accordion" id="acc-js-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Async JavaScript — Event Loop, Promises, async/await <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> JavaScript is <strong>single-threaded</strong> but handles async operations via the <strong>Event Loop</strong>. The event loop continuously checks if the call stack is empty, then pushes callbacks from the task queue (macrotasks) or microtask queue into the stack.</div>
+
+        <div class="explain-block">
+          <strong>Execution order:</strong>
+          <ul>
+            <li>1. Synchronous code runs first (call stack)</li>
+            <li>2. Microtasks run next: Promise callbacks (.then), queueMicrotask, MutationObserver</li>
+            <li>3. Macrotasks (one per loop): setTimeout, setInterval, I/O, UI render</li>
+          </ul>
+        </div>
+
+        <div class="code-label">Example 1 — Event Loop execution order</div>
+        <pre><code class="language-javascript">console.log("1 — sync");
+
+setTimeout(() => console.log("2 — macrotask"), 0);
+
+Promise.resolve().then(() => console.log("3 — microtask"));
+
+queueMicrotask(() => console.log("4 — microtask 2"));
+
+console.log("5 — sync");
+
+// Output:
+// 1 — sync
+// 5 — sync
+// 3 — microtask
+// 4 — microtask 2
+// 2 — macrotask</code></pre>
+
+        <div class="code-label">Example 2 — Promises: chaining & error handling</div>
+        <pre><code class="language-javascript">function fetchUser(id) {
+  return new Promise((resolve, reject) => {
+    if (!id) reject(new Error("No ID provided"));
+    setTimeout(() => resolve({ id, name: "Satendra" }), 500);
+  });
+}
+
+// Chaining
+fetchUser(1)
+  .then(user => ({ ...user, role: "admin" }))  // transform
+  .then(user => console.log(user))              // { id:1, name:'Satendra', role:'admin' }
+  .catch(err => console.error(err.message))     // handles any error above
+  .finally(() => console.log("done"));          // always runs</code></pre>
+
+        <div class="code-label">Example 3 — async/await</div>
+        <pre><code class="language-javascript">async function loadDashboard(userId) {
+  try {
+    const user = await fetchUser(userId);         // waits for promise
+    const [posts, notifications] = await Promise.all([
+      fetchPosts(user.id),       // run in parallel
+      fetchNotifications(user.id)
+    ]);
+    return { user, posts, notifications };
+  } catch (err) {
+    console.error("Dashboard load failed:", err.message);
+    throw err; // re-throw so caller can handle
+  }
+}
+
+// async function always returns a Promise
+loadDashboard(1).then(data => console.log(data));</code></pre>
+
+        <div class="code-label">Example 4 — Promise.all, race, allSettled, any</div>
+        <pre><code class="language-javascript">const p1 = fetch('/api/users');
+const p2 = fetch('/api/posts');
+const p3 = Promise.reject(new Error("fail"));
+
+// Promise.all — ALL must succeed, rejects if any rejects
+await Promise.all([p1, p2]);             // waits for both ✓
+
+// Promise.allSettled — waits for all, never rejects
+const results = await Promise.allSettled([p1, p2, p3]);
+results.forEach(r => {
+  if (r.status === 'fulfilled') console.log(r.value);
+  else console.log(r.reason); // the error
+});
+
+// Promise.race — resolves/rejects with the FIRST settled promise
+await Promise.race([p1, timeout(5000)]); // timeout pattern
+
+// Promise.any — resolves with FIRST fulfilled (ignores rejects)
+await Promise.any([p1, p2, p3]);         // p1 or p2, ignores p3</code></pre>
+
+        <div class="tip-box">Most common interview Q: "What is the output order?" — always: sync → microtasks → macrotasks.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Prototypes -->
+  <div class="accordion" id="acc-js-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Prototypes &amp; OOP <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Every JavaScript object has an internal <code>[[Prototype]]</code> link to another object. When you access a property, JS looks up the <strong>prototype chain</strong> until it finds the property or reaches <code>null</code>. Classes in JS are syntactic sugar over this prototype-based inheritance.</div>
+
+        <div class="code-label">Example 1 — Prototype chain</div>
+        <pre><code class="language-javascript">const animal = {
+  breathe() { return "breathing"; }
+};
+
+const dog = Object.create(animal); // dog.__proto__ = animal
+dog.bark = function() { return "woof"; };
+
+console.log(dog.bark());    // "woof" — own property
+console.log(dog.breathe()); // "breathing" — found via prototype chain
+console.log(dog.toString()); // from Object.prototype
+
+// Check the chain
+console.log(Object.getPrototypeOf(dog) === animal); // true</code></pre>
+
+        <div class="code-label">Example 2 — Class syntax (ES6)</div>
+        <pre><code class="language-javascript">class Animal {
+  #sound; // private field (ES2022)
+
+  constructor(name, sound) {
+    this.name = name;
+    this.#sound = sound;
+  }
+
+  speak() {
+    return `${this.name} says ${this.#sound}`;
+  }
+
+  static create(name, sound) { // static method
+    return new Animal(name, sound);
+  }
+}
+
+class Dog extends Animal {
+  constructor(name) {
+    super(name, "woof"); // must call super before using 'this'
+    this.tricks = [];
+  }
+
+  learn(trick) {
+    this.tricks.push(trick);
+    return this;  // method chaining
+  }
+
+  speak() {
+    return super.speak() + "! 🐶"; // call parent method
+  }
+}
+
+const rex = new Dog("Rex");
+rex.learn("sit").learn("shake"); // chaining
+console.log(rex.speak()); // "Rex says woof! 🐶"</code></pre>
+
+        <div class="code-label">Example 3 — new keyword internals</div>
+        <pre><code class="language-javascript">// What 'new' does internally:
+function myNew(Constructor, ...args) {
+  // 1. Create a new empty object
+  const obj = {};
+  // 2. Set its prototype to Constructor.prototype
+  Object.setPrototypeOf(obj, Constructor.prototype);
+  // 3. Call Constructor with 'this' = new object
+  const result = Constructor.apply(obj, args);
+  // 4. Return the object (or result if result is an object)
+  return result instanceof Object ? result : obj;
+}
+
+function Person(name) { this.name = name; }
+const p = myNew(Person, "Satendra");
+console.log(p.name); // "Satendra"</code></pre>
+
+        <div class="tip-box">Key distinction: <code>Object.create(proto)</code> creates object with given prototype. <code>new Constructor()</code> creates object + runs constructor function.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ES6+ -->
+  <div class="accordion" id="acc-js-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">ES6+ Modern JavaScript Features <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> ES6 (2015) and beyond brought major additions: destructuring, spread/rest, optional chaining, nullish coalescing, modules, iterators, generators, Symbol, Map, Set, and more. These are daily-use tools a lead engineer must know cold.</div>
+
+        <div class="code-label">Destructuring — arrays and objects</div>
+        <pre><code class="language-javascript">// Object destructuring
+const { name, age = 25, address: { city } } = user; // nested + default
+
+// Rename while destructuring
+const { name: userName, role: userRole = "guest" } = user;
+
+// Array destructuring
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+const [,, third] = [1, 2, 3]; // skip elements
+
+// In function params
+function display({ name, age = 0 }) {
+  return `${name} is ${age}`;
+}</code></pre>
+
+        <div class="code-label">Spread & Rest operators</div>
+        <pre><code class="language-javascript">// Spread — expand iterable into individual elements
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5];   // [1, 2, 3, 4, 5] — shallow copy
+
+// Immutable object update (React pattern!)
+const state = { user: "Satendra", count: 0 };
+const newState = { ...state, count: state.count + 1 };
+
+// Rest — collect remaining into array
+function sum(first, ...others) {  // others = array of remaining args
+  return others.reduce((acc, n) => acc + n, first);
+}
+sum(1, 2, 3, 4); // 10</code></pre>
+
+        <div class="code-label">Optional chaining &amp; Nullish coalescing</div>
+        <pre><code class="language-javascript">const user = { profile: { address: null } };
+
+// Optional chaining — short-circuits to undefined if null/undefined
+const city = user?.profile?.address?.city;    // undefined (no error)
+const len  = user?.profile?.tags?.length;     // undefined
+const name = user?.getName?.();               // call optional method
+
+// Nullish coalescing — use right side only if left is null/undefined
+const displayName = user.name ?? "Anonymous"; // only for null/undefined
+const count = user.count ?? 0;                // 0 won't be overridden!
+
+// vs OR operator — falsy check (avoid for 0, "", false)
+const count2 = user.count || 0; // BUG: if count=0, returns 0 from right side
+
+// Logical assignment
+user.name ??= "Anonymous";  // assign only if null/undefined
+user.count ||= 0;           // assign if falsy</code></pre>
+
+        <div class="code-label">Symbol, Map, Set</div>
+        <pre><code class="language-javascript">// Symbol — unique primitive, often used for object keys
+const id = Symbol("id");
+const obj = { [id]: 123, name: "test" };
+console.log(obj[id]); // 123 — won't show in Object.keys()
+
+// Map — key-value store with any key type + insertion order
+const map = new Map();
+map.set({ id: 1 }, "userData"); // object as key (impossible with plain obj)
+map.set("role", "admin");
+map.get("role"); // "admin"
+map.has("role"); // true
+
+// Set — unique value collection
+const set = new Set([1, 2, 2, 3, 3]);
+console.log([...set]); // [1, 2, 3] — deduplication!
+set.add(4); set.has(2); // true
+
+// Array deduplication pattern:
+const unique = [...new Set(arr)];</code></pre>
+
+        <div class="code-label">Generators (know the concept)</div>
+        <pre><code class="language-javascript">function* idGenerator() {
+  let id = 1;
+  while (true) {
+    yield id++; // pauses here, returns value
+  }
+}
+
+const gen = idGenerator();
+console.log(gen.next().value); // 1
+console.log(gen.next().value); // 2
+console.log(gen.next().value); // 3 — infinite sequence, lazy</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Functions -->
+  <div class="accordion" id="acc-js-6">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Functional Programming Patterns <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Functional programming treats functions as first-class citizens. Key concepts: <strong>pure functions</strong> (no side effects, same input = same output), <strong>immutability</strong>, <strong>higher-order functions</strong>, <strong>currying</strong>, and <strong>composition</strong>.</div>
+
+        <div class="code-label">Higher-Order Functions</div>
+        <pre><code class="language-javascript">// A function that takes or returns a function
+function withLogging(fn) {
+  return function(...args) {
+    console.log(`Calling with: ${args}`);
+    const result = fn(...args);
+    console.log(`Result: ${result}`);
+    return result;
+  };
+}
+
+const add = (a, b) => a + b;
+const loggedAdd = withLogging(add);
+loggedAdd(2, 3); // logs and returns 5</code></pre>
+
+        <div class="code-label">Currying</div>
+        <pre><code class="language-javascript">// Currying — convert f(a,b,c) into f(a)(b)(c)
+const curry = (fn) => {
+  return function curried(...args) {
+    if (args.length >= fn.length) {
+      return fn(...args); // enough args — call function
+    }
+    return (...moreArgs) => curried(...args, ...moreArgs); // return partial
+  };
+};
+
+const add = curry((a, b, c) => a + b + c);
+add(1)(2)(3);  // 6
+add(1, 2)(3);  // 6
+add(1)(2, 3);  // 6
+
+// Practical: event handler factory
+const handleEvent = curry((type, element, event) => { /*...*/ });
+const handleClick = handleEvent('click');
+const handleBtnClick = handleClick(button);</code></pre>
+
+        <div class="code-label">Memoization</div>
+        <pre><code class="language-javascript">function memoize(fn) {
+  const cache = new Map();
+  return function(...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) {
+      console.log("cache hit");
+      return cache.get(key);
+    }
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+
+const expensiveFn = memoize((n) => {
+  // simulate expensive computation
+  return n * n;
+});
+
+expensiveFn(10); // computed
+expensiveFn(10); // cache hit</code></pre>
+
+        <div class="code-label">Function Composition</div>
+        <pre><code class="language-javascript">// compose — right to left
+const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);
+
+// pipe — left to right (more intuitive)
+const pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);
+
+const double = x => x * 2;
+const addTen = x => x + 10;
+const square = x => x * x;
+
+const transform = pipe(double, addTen, square);
+transform(3); // double(3)=6 → addTen(6)=16 → square(16)=256</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Array methods -->
+  <div class="accordion" id="acc-js-7">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Array &amp; Object Methods <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">map, filter, reduce — the big three</div>
+        <pre><code class="language-javascript">const users = [
+  { name: "Alice", age: 25, active: true },
+  { name: "Bob",   age: 17, active: false },
+  { name: "Carol", age: 30, active: true },
+];
+
+// map — transform each element, returns new array
+const names = users.map(u => u.name); // ["Alice", "Bob", "Carol"]
+
+// filter — keep elements that pass test
+const adults = users.filter(u => u.age >= 18 && u.active);
+
+// reduce — accumulate to a single value
+const totalAge = users.reduce((sum, u) => sum + u.age, 0); // 72
+
+// Chained (note: runs 3 loops — use for...of for perf-critical)
+const result = users
+  .filter(u => u.active)
+  .map(u => u.name.toUpperCase())
+  .reduce((acc, name) => acc + ", " + name);</code></pre>
+
+        <div class="code-label">Other important array methods</div>
+        <pre><code class="language-javascript">// find / findIndex — first match
+const alice = users.find(u => u.name === "Alice");
+const idx = users.findIndex(u => u.name === "Alice"); // 0
+
+// some / every — boolean tests
+users.some(u => u.age < 18);   // true (Bob)
+users.every(u => u.age > 18);  // false (Bob is 17)
+
+// flat / flatMap
+[[1,2],[3,4]].flat();                 // [1,2,3,4]
+[1,2,3].flatMap(x => [x, x * 2]);   // [1,2,2,4,3,6]
+
+// Array.from
+Array.from({ length: 5 }, (_, i) => i);  // [0,1,2,3,4]
+Array.from("hello");                       // ['h','e','l','l','o']
+
+// Sorting (careful — sorts as strings by default!)
+[10, 2, 1].sort();              // [1, 10, 2] WRONG
+[10, 2, 1].sort((a, b) => a - b); // [1, 2, 10] correct</code></pre>
+
+        <div class="code-label">Deep Clone (without JSON.parse — interview classic)</div>
+        <pre><code class="language-javascript">function deepClone(obj) {
+  if (obj === null || typeof obj !== 'object') return obj;
+  if (obj instanceof Date) return new Date(obj);
+  if (obj instanceof Array) return obj.map(deepClone);
+  if (obj instanceof Map) return new Map([...obj].map(([k,v]) => [k, deepClone(v)]));
+
+  const cloned = Object.create(Object.getPrototypeOf(obj));
+  for (const key of Object.keys(obj)) {
+    cloned[key] = deepClone(obj[key]);
+  }
+  return cloned;
+}
+
+// Modern approach (handles most cases):
+const clone = structuredClone(originalObj); // ES2022, no functions/DOM nodes</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Performance -->
+  <div class="accordion" id="acc-js-8">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Performance &amp; Memory <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Debounce — write from scratch (classic interview Q)</div>
+        <pre><code class="language-javascript">// Debounce: delays execution until 'delay' ms after LAST call
+function debounce(fn, delay) {
+  let timeoutId;
+  return function(...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
+}
+
+// Usage: search input
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("input", debounce((e) => {
+  fetchResults(e.target.value); // only fires 300ms after user stops typing
+}, 300));</code></pre>
+
+        <div class="code-label">Throttle — write from scratch</div>
+        <pre><code class="language-javascript">// Throttle: ensures fn is called at most once per 'limit' ms
+function throttle(fn, limit) {
+  let inThrottle = false;
+  return function(...args) {
+    if (!inThrottle) {
+      fn.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => { inThrottle = false; }, limit);
+    }
+  };
+}
+
+// Usage: scroll event
+window.addEventListener("scroll", throttle(() => {
+  updateScrollProgress(); // at most once per 100ms
+}, 100));</code></pre>
+
+        <div class="code-label">Common memory leaks</div>
+        <pre><code class="language-javascript">// LEAK 1: Event listeners not removed
+const handler = () => updateUI();
+element.addEventListener('click', handler);
+// FIX: remove when done
+element.removeEventListener('click', handler);
+
+// LEAK 2: setInterval not cleared
+const id = setInterval(update, 1000);
+// FIX: store and clear
+clearInterval(id);
+
+// LEAK 3: Detached DOM nodes held in closure
+let element = document.getElementById("node");
+element.onclick = () => console.log(element); // closure holds 'element'
+// element removed from DOM but still in memory due to closure
+// FIX: set element = null after removing from DOM
+
+// LEAK 4: Uncleared WeakRef alternatives
+// Use WeakMap/WeakSet for caches to allow GC
+const cache = new WeakMap(); // keys can be garbage collected</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Coding Patterns -->
+  <div class="accordion" id="acc-js-9">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Coding Patterns — Write From Memory <span class="badge badge-red">Interview Must</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">EventEmitter / Pub-Sub</div>
+        <pre><code class="language-javascript">class EventEmitter {
+  constructor() {
+    this.events = {};
+  }
+
+  on(event, listener) {
+    if (!this.events[event]) this.events[event] = [];
+    this.events[event].push(listener);
+    return this; // chaining
+  }
+
+  off(event, listener) {
+    if (!this.events[event]) return;
+    this.events[event] = this.events[event].filter(l => l !== listener);
+    return this;
+  }
+
+  emit(event, ...args) {
+    if (!this.events[event]) return;
+    this.events[event].forEach(l => l(...args));
+    return this;
+  }
+
+  once(event, listener) {
+    const wrapper = (...args) => {
+      listener(...args);
+      this.off(event, wrapper);
+    };
+    return this.on(event, wrapper);
+  }
+}
+
+const emitter = new EventEmitter();
+emitter.on('data', data => console.log(data));
+emitter.emit('data', { id: 1 }); // { id: 1 }</code></pre>
+
+        <div class="code-label">LRU Cache</div>
+        <pre><code class="language-javascript">class LRUCache {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.cache = new Map(); // Map preserves insertion order
+  }
+
+  get(key) {
+    if (!this.cache.has(key)) return -1;
+    // Move to end (most recently used)
+    const val = this.cache.get(key);
+    this.cache.delete(key);
+    this.cache.set(key, val);
+    return val;
+  }
+
+  put(key, value) {
+    if (this.cache.has(key)) this.cache.delete(key);
+    else if (this.cache.size >= this.capacity) {
+      // Delete least recently used (first item)
+      this.cache.delete(this.cache.keys().next().value);
+    }
+    this.cache.set(key, value);
+  }
+}
+
+const cache = new LRUCache(3);
+cache.put(1, "a"); cache.put(2, "b"); cache.put(3, "c");
+cache.get(1);      // "a" — 1 is now most recent
+cache.put(4, "d"); // evicts 2 (least recently used)</code></pre>
+
+        <div class="code-label">Promise.all Polyfill</div>
+        <pre><code class="language-javascript">function promiseAll(promises) {
+  return new Promise((resolve, reject) => {
+    if (!promises.length) return resolve([]);
+    const results = [];
+    let completed = 0;
+
+    promises.forEach((promise, index) => {
+      Promise.resolve(promise).then(value => {
+        results[index] = value; // maintain order!
+        completed++;
+        if (completed === promises.length) resolve(results);
+      }).catch(reject); // one failure rejects all
+    });
+  });
+}
+
+promiseAll([
+  Promise.resolve(1),
+  Promise.resolve(2),
+  fetch('/api/users')
+]).then(console.log);</code></pre>
+
+        <div class="code-label">Flatten nested array</div>
+        <pre><code class="language-javascript">// Recursive
+function flatten(arr) {
+  return arr.reduce((flat, item) =>
+    flat.concat(Array.isArray(item) ? flatten(item) : item), []);
+}
+
+// With depth control
+function flattenDepth(arr, depth = Infinity) {
+  if (depth === 0) return arr.slice();
+  return arr.reduce((flat, item) =>
+    flat.concat(Array.isArray(item) ? flattenDepth(item, depth - 1) : item), []);
+}
+
+flatten([1, [2, [3, [4]]]]); // [1, 2, 3, 4]
+
+// Native (ES2019)
+[1, [2, [3, [4]]]].flat(Infinity); // [1, 2, 3, 4]</code></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-label">Advanced Topics</div>
+
+  <div class="accordion" id="acc-js-10">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Proxy &amp; Reflect — Meta-Programming <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> <code>Proxy</code> lets you intercept and redefine fundamental operations on an object (get, set, delete, etc.). <code>Reflect</code> provides methods mirroring those operations. Together they enable reactive systems, validation, logging, and frameworks like Vue 3's reactivity.</div>
+        <div class="code-label">Proxy for validation</div>
+        <pre><code class="language-javascript">const validator = {
+  set(target, prop, value) {
+    if (prop === 'age') {
+      if (typeof value !== 'number') throw new TypeError('Age must be a number');
+      if (value < 0 || value > 120) throw new RangeError('Age out of range');
+    }
+    // Reflect.set — default behaviour, returns boolean
+    return Reflect.set(target, prop, value);
+  },
+  get(target, prop) {
+    if (!(prop in target)) throw new ReferenceError(`${prop} doesn't exist`);
+    return Reflect.get(target, prop);
+  }
+};
+
+const person = new Proxy({}, validator);
+person.age = 25;    // OK
+person.age = "old"; // TypeError: Age must be a number
+person.age = -5;    // RangeError</code></pre>
+
+        <div class="code-label">Proxy for observable / reactive state (Vue 3 concept)</div>
+        <pre><code class="language-javascript">function reactive(obj) {
+  const subscribers = new Map();
+
+  return new Proxy(obj, {
+    get(target, prop) {
+      // track() — note which computed/effect is reading this
+      return Reflect.get(target, prop);
+    },
+    set(target, prop, value) {
+      const result = Reflect.set(target, prop, value);
+      // trigger() — notify subscribers of this prop
+      subscribers.get(prop)?.forEach(fn => fn(value));
+      return result;
+    }
+  });
+}
+
+const state = reactive({ count: 0 });
+state.count = 5; // triggers reactivity system</code></pre>
+
+        <div class="code-label">Proxy for auto-memoization</div>
+        <pre><code class="language-javascript">function memoProxy(fn) {
+  const cache = new Map();
+  return new Proxy(fn, {
+    apply(target, thisArg, args) {
+      const key = JSON.stringify(args);
+      if (cache.has(key)) return cache.get(key);
+      const result = Reflect.apply(target, thisArg, args);
+      cache.set(key, result);
+      return result;
+    }
+  });
+}
+
+const expensiveFn = memoProxy((n) => n ** 2);
+expensiveFn(5); // computed
+expensiveFn(5); // cached</code></pre>
+        <div class="tip-box">Vue 3 replaced Object.defineProperty with Proxy for its reactivity system — Proxy can intercept array mutations, property additions/deletions — things defineProperty couldn't handle.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-js-11">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Design Patterns in JavaScript <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Design patterns are reusable solutions to commonly occurring problems. As a lead, you should be able to identify and discuss patterns — Singleton, Observer, Factory, Strategy, Decorator, Command.</div>
+        <div class="code-label">Singleton</div>
+        <pre><code class="language-javascript">// Ensure only ONE instance of a class
+class ApiClient {
+  static #instance = null;
+
+  constructor(baseURL) {
+    if (ApiClient.#instance) return ApiClient.#instance;
+    this.baseURL = baseURL;
+    this.headers = { 'Content-Type': 'application/json' };
+    ApiClient.#instance = this;
+  }
+
+  static getInstance(url) {
+    if (!ApiClient.#instance) new ApiClient(url);
+    return ApiClient.#instance;
+  }
+}
+
+const a = new ApiClient('/api');
+const b = new ApiClient('/other');
+console.log(a === b); // true — same instance</code></pre>
+
+        <div class="code-label">Strategy Pattern</div>
+        <pre><code class="language-javascript">// Swap algorithms at runtime
+class Sorter {
+  constructor(strategy) { this.strategy = strategy; }
+  setStrategy(strategy) { this.strategy = strategy; }
+  sort(data) { return this.strategy(data); }
+}
+
+const bubbleSort   = arr => { /* ... */ return arr; };
+const quickSort    = arr => [...arr].sort((a,b) => a-b);
+const mergeSort    = arr => { /* ... */ return arr; };
+
+const sorter = new Sorter(quickSort);
+sorter.sort([3, 1, 4]); // uses quickSort
+
+sorter.setStrategy(mergeSort);
+sorter.sort([3, 1, 4]); // uses mergeSort</code></pre>
+
+        <div class="code-label">Factory Pattern</div>
+        <pre><code class="language-javascript">// Create objects without specifying exact class
+class NotificationFactory {
+  static create(type, data) {
+    switch(type) {
+      case 'email':   return new EmailNotification(data);
+      case 'push':    return new PushNotification(data);
+      case 'sms':     return new SMSNotification(data);
+      default: throw new Error(`Unknown notification type: ${type}`);
+    }
+  }
+}
+
+const notif = NotificationFactory.create('email', { to: 'x@x.com' });
+notif.send();</code></pre>
+
+        <div class="code-label">Decorator Pattern (mirrors TS decorators)</div>
+        <pre><code class="language-javascript">// Add behaviour to objects dynamically without modifying original
+function withLogging(fn, name = fn.name) {
+  return function(...args) {
+    console.time(name);
+    const result = fn.apply(this, args);
+    console.timeEnd(name);
+    return result;
+  };
+}
+
+function withErrorBoundary(fn) {
+  return function(...args) {
+    try { return fn.apply(this, args); }
+    catch(e) { console.error('Error caught:', e); return null; }
+  };
+}
+
+// Compose decorators
+let processData = (data) => expensiveCompute(data);
+processData = withLogging(withErrorBoundary(processData));</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-js-12">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Web APIs — IntersectionObserver, MutationObserver, ResizeObserver <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Modern browser APIs</strong> that replace old scroll/resize event patterns with performant, declarative alternatives. Every frontend lead should know these cold — they underpin lazy loading, infinite scroll, responsive components, and DOM monitoring.</div>
+        <div class="code-label">IntersectionObserver — lazy loading, infinite scroll</div>
+        <pre><code class="language-javascript">// Fires when element enters/exits viewport
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src;         // load image
+      observer.unobserve(img);            // stop watching
+    }
+  });
+}, {
+  threshold: 0.1,                        // 10% visible triggers callback
+  rootMargin: '0px 0px 200px 0px'        // pre-load 200px before viewport
+});
+
+document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img));
+
+// React hook version
+function useIntersectionObserver(ref, options = {}) {
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    const obs = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    }, options);
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [ref, options]);
+  return isVisible;
+}</code></pre>
+
+        <div class="code-label">MutationObserver — watch DOM changes</div>
+        <pre><code class="language-javascript">// Observe DOM mutations — attribute changes, child additions/removals
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach(mutation => {
+    if (mutation.type === 'childList') {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === 1) initializeComponent(node);
+      });
+    }
+    if (mutation.type === 'attributes') {
+      console.log(`${mutation.attributeName} changed`);
+    }
+  });
+});
+
+observer.observe(document.body, {
+  childList: true,   // watch child additions/removals
+  subtree: true,     // watch all descendants
+  attributes: true,  // watch attribute changes
+  attributeFilter: ['data-theme', 'class'] // only these attributes
+});
+
+observer.disconnect(); // stop observing</code></pre>
+
+        <div class="code-label">ResizeObserver — responsive components</div>
+        <pre><code class="language-javascript">// Better than window.resize — watches individual elements
+const observer = new ResizeObserver((entries) => {
+  entries.forEach(({ target, contentRect }) => {
+    const { width, height } = contentRect;
+    // Component-level responsive logic (like container queries in JS)
+    if (width < 300) target.classList.add('compact');
+    else target.classList.remove('compact');
+  });
+});
+
+observer.observe(document.querySelector('.sidebar'));
+
+// React hook
+function useElementSize(ref) {
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  useEffect(() => {
+    const obs = new ResizeObserver(([entry]) => {
+      setSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+    });
+    if (ref.current) obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [ref]);
+  return size;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-js-13">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'js')">
+      <div class="accordion-title">Web Workers — True Parallelism in the Browser <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Web Workers run JavaScript in a <strong>background thread</strong> — completely separate from the main thread. They can't access the DOM but can do CPU-intensive work (parsing, crypto, image processing) without freezing the UI.</div>
+        <div class="code-label">worker.js — background thread</div>
+        <pre><code class="language-javascript">// worker.js (separate file, no DOM access)
+self.onmessage = function({ data }) {
+  const { type, payload } = data;
+
+  if (type === 'SORT_LARGE_ARRAY') {
+    const sorted = payload.sort((a, b) => a - b); // heavy work
+    self.postMessage({ type: 'SORTED', result: sorted });
+  }
+
+  if (type === 'PARSE_CSV') {
+    const rows = payload.split('\n').map(r => r.split(','));
+    self.postMessage({ type: 'PARSED', result: rows });
+  }
+};</code></pre>
+
+        <div class="code-label">Main thread usage</div>
+        <pre><code class="language-javascript">const worker = new Worker('/worker.js');
+
+worker.postMessage({ type: 'SORT_LARGE_ARRAY', payload: bigArray });
+
+worker.onmessage = ({ data }) => {
+  if (data.type === 'SORTED') {
+    setSortedData(data.result); // update UI
+  }
+};
+
+worker.onerror = (err) => console.error('Worker error:', err);
+
+// Clean up
+worker.terminate();</code></pre>
+
+        <div class="code-label">React hook for Web Worker</div>
+        <pre><code class="language-javascript">function useWorker(workerPath) {
+  const workerRef = useRef(null);
+  const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    workerRef.current = new Worker(workerPath);
+    workerRef.current.onmessage = ({ data }) => setResult(data);
+    return () => workerRef.current?.terminate();
+  }, [workerPath]);
+
+  const run = useCallback((message) => {
+    workerRef.current?.postMessage(message);
+  }, []);
+
+  return { run, result };
+}</code></pre>
+        <div class="tip-box">SharedArrayBuffer + Atomics allow sharing memory between workers. Comlink (Google) is a popular library that wraps Worker with a clean async API.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end JS tab -->
+
+
+<!-- ==================== TYPESCRIPT ==================== -->
+<div id="tab-ts" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">TypeScript — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="ts-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="ts-count">0 / 7 read</div>
+  </div>
+
+  <div class="section-label">Fundamentals — Start Here</div>
+
+  <div class="accordion" id="acc-ts-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Type Basics — Primitives, any, unknown, never <span class="badge badge-red">Start Here</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> TypeScript adds a <strong>static type system</strong> on top of JavaScript. Types are checked at compile time, not runtime. The key insight: TypeScript disappears at runtime — it only helps during development.</div>
+        <div class="code-label">Primitive types</div>
+        <pre><code class="language-typescript">let name: string = "Satendra";
+let age: number = 30;
+let active: boolean = true;
+let nothing: null = null;
+let notDefined: undefined = undefined;
+let bigNum: bigint = 9007199254740991n;
+let sym: symbol = Symbol("key");
+
+// Arrays
+let nums: number[] = [1, 2, 3];
+let strs: Array&lt;string&gt; = ["a", "b"];
+
+// Tuple — fixed-length, fixed-type array
+let point: [number, number] = [10, 20];
+let entry: [string, number] = ["age", 30];</code></pre>
+
+        <div class="code-label">any vs unknown vs never</div>
+        <pre><code class="language-typescript">// any — disables type checking. AVOID. Escape hatch only.
+let x: any = "hello";
+x = 42; x.foo(); x[0]; // all fine — no errors, no safety
+
+// unknown — type-safe any. Must narrow before using.
+let val: unknown = getData();
+val.toUpperCase(); // ERROR — must check type first
+if (typeof val === "string") {
+  val.toUpperCase(); // OK — narrowed to string
+}
+
+// never — represents a value that NEVER occurs
+// Used for exhaustive checks and functions that never return
+function fail(msg: string): never {
+  throw new Error(msg); // never returns
+}
+
+function assertNever(x: never): never {
+  throw new Error("Unexpected: " + x);
+}
+
+// Exhaustive switch with never:
+type Shape = "circle" | "square";
+function getArea(shape: Shape) {
+  switch(shape) {
+    case "circle": return Math.PI;
+    case "square": return 1;
+    default: return assertNever(shape); // TS error if Shape grows
+  }
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">type vs interface — when to use each <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Rule of thumb:</strong> Use <strong>interface</strong> for object shapes that might be extended or implemented. Use <strong>type</strong> for everything else — unions, intersections, primitives, tuples, computed types.</div>
+        <div class="code-label">Interface</div>
+        <pre><code class="language-typescript">interface User {
+  id: number;
+  name: string;
+  age?: number;       // optional
+  readonly email: string; // cannot be reassigned
+}
+
+// Declaration merging — interfaces can be extended by re-declaring
+interface User { role: string; } // merged with above
+
+// Extending interfaces
+interface Admin extends User {
+  permissions: string[];
+}
+
+// Implementing in a class
+class UserImpl implements User {
+  constructor(
+    public id: number,
+    public name: string,
+    public readonly email: string,
+    public role: string
+  ) {}
+}</code></pre>
+
+        <div class="code-label">Type aliases</div>
+        <pre><code class="language-typescript">// Union types — only possible with 'type'
+type Status = "active" | "inactive" | "pending";
+type ID = string | number;
+
+// Intersection types
+type AdminUser = User & { permissions: string[] };
+
+// Tuple type
+type Point = [number, number];
+
+// Function type
+type Formatter = (value: string, locale: string) => string;
+
+// Mapped types (only with type)
+type Optional&lt;T&gt; = { [K in keyof T]?: T[K] };
+
+// Conditional type (only with type)
+type NonNullable&lt;T&gt; = T extends null | undefined ? never : T;</code></pre>
+        <div class="tip-box">Interview answer: "I prefer <code>interface</code> for object shapes shared across the codebase or used with classes. I use <code>type</code> for unions, computed types, and utility types."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Union &amp; Intersection Types + Narrowing <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Union types &amp; type narrowing</div>
+        <pre><code class="language-typescript">type StringOrNum = string | number;
+
+function format(val: StringOrNum): string {
+  // Type narrowing using typeof
+  if (typeof val === "string") {
+    return val.toUpperCase(); // narrowed to string
+  }
+  return val.toFixed(2); // narrowed to number
+}
+
+// Discriminated union — add a 'type' field for safe narrowing
+type Circle  = { kind: "circle";  radius: number };
+type Square  = { kind: "square";  side: number };
+type Shape   = Circle | Square;
+
+function area(shape: Shape): number {
+  switch (shape.kind) {
+    case "circle": return Math.PI * shape.radius ** 2;
+    case "square": return shape.side ** 2;
+  }
+}
+
+// instanceof narrowing
+function processInput(input: Date | string) {
+  if (input instanceof Date) return input.toISOString();
+  return input.trim();
+}
+
+// 'in' operator narrowing
+type Fish = { swim: () => void };
+type Bird = { fly: () => void };
+function move(animal: Fish | Bird) {
+  if ("swim" in animal) animal.swim();
+  else animal.fly();
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Generics — The Power Feature <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Generics allow you to write reusable code that works with <strong>any type</strong> while maintaining type safety. Think of them as type variables — placeholders for types determined at usage time.</div>
+        <div class="code-label">Generic functions</div>
+        <pre><code class="language-typescript">// Without generics — loses type info
+function identity(arg: any): any { return arg; }
+
+// With generics — T is inferred from the argument
+function identity&lt;T&gt;(arg: T): T { return arg; }
+
+const str  = identity("hello");  // T = string
+const num  = identity(42);       // T = number
+
+// Generic array function
+function first&lt;T&gt;(arr: T[]): T | undefined {
+  return arr[0];
+}
+
+// Multiple type params
+function pair&lt;T, U&gt;(a: T, b: U): [T, U] {
+  return [a, b];
+}</code></pre>
+
+        <div class="code-label">Constraints with extends</div>
+        <pre><code class="language-typescript">// T must have a 'length' property
+function getLength&lt;T extends { length: number }&gt;(arg: T): number {
+  return arg.length;
+}
+
+getLength("hello");   // 5 ✓
+getLength([1, 2, 3]); // 3 ✓
+getLength(42);        // ERROR — number has no length
+
+// keyof constraint — ensure key exists on object
+function getProperty&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+  return obj[key]; // T[K] is the exact type of that property
+}
+
+const user = { name: "Sat", age: 30 };
+getProperty(user, "name");  // type: string ✓
+getProperty(user, "wrong"); // ERROR — 'wrong' not in user</code></pre>
+
+        <div class="code-label">Conditional types &amp; infer</div>
+        <pre><code class="language-typescript">// Conditional type
+type IsString&lt;T&gt; = T extends string ? "yes" : "no";
+type A = IsString&lt;string&gt;;  // "yes"
+type B = IsString&lt;number&gt;;  // "no"
+
+// infer — extract a type from within a generic
+type ReturnType&lt;T&gt; = T extends (...args: any[]) => infer R ? R : never;
+
+function greet(): string { return "hi"; }
+type GreetReturn = ReturnType&lt;typeof greet&gt;; // string
+
+// Unwrap Promise type
+type Awaited&lt;T&gt; = T extends Promise&lt;infer U&gt; ? U : T;
+type ResolvedUser = Awaited&lt;Promise&lt;User&gt;&gt;; // User</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Utility Types — Cheat Sheet <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Built-in utility types</div>
+        <pre><code class="language-typescript">interface User { id: number; name: string; email: string; age: number; }
+
+// Partial&lt;T&gt; — all properties optional (great for update functions)
+type UpdateUser = Partial&lt;User&gt;;
+function updateUser(id: number, changes: Partial&lt;User&gt;) { /* ... */ }
+
+// Required&lt;T&gt; — all properties required
+type RequiredUser = Required&lt;Partial&lt;User&gt;&gt;;
+
+// Readonly&lt;T&gt; — no mutations
+type ImmutableUser = Readonly&lt;User&gt;;
+const u: ImmutableUser = { id:1, name:"S", email:"e", age:30 };
+u.name = "X"; // ERROR — cannot reassign
+
+// Pick&lt;T, K&gt; — select specific keys
+type UserPreview = Pick&lt;User, "id" | "name"&gt;;
+
+// Omit&lt;T, K&gt; — exclude specific keys
+type PublicUser = Omit&lt;User, "email" | "age"&gt;;
+
+// Record&lt;K, V&gt; — build an object type
+type RoleMap = Record&lt;"admin" | "user" | "guest", string[]&gt;;
+
+// Exclude&lt;T, U&gt; — remove from union
+type NotString = Exclude&lt;string | number | boolean, string&gt;; // number | boolean
+
+// Extract&lt;T, U&gt; — keep matches from union  
+type Strings = Extract&lt;string | number | boolean, string&gt;; // string
+
+// NonNullable&lt;T&gt;
+type Defined = NonNullable&lt;string | null | undefined&gt;; // string
+
+// ReturnType&lt;T&gt; — extract return type of function
+type FnReturn = ReturnType&lt;() => User&gt;; // User
+
+// Parameters&lt;T&gt; — extract parameter types
+type FnParams = Parameters&lt;(id: number, name: string) => void&gt;; // [number, string]</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-6">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">TypeScript with React — Typing Components &amp; Hooks <span class="badge badge-red">Critical for this role</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Typing props</div>
+        <pre><code class="language-typescript">import React, { ReactNode, PropsWithChildren } from "react";
+
+// Define props interface
+interface ButtonProps {
+  label: string;
+  onClick: () => void;
+  variant?: "primary" | "secondary" | "danger";
+  disabled?: boolean;
+  children?: ReactNode; // any renderable: string, JSX, array
+}
+
+// Function component — prefer this over React.FC
+function Button({ label, onClick, variant = "primary", disabled = false }: ButtonProps) {
+  return &lt;button onClick={onClick} disabled={disabled}&gt;{label}&lt;/button&gt;;
+}
+
+// With PropsWithChildren shorthand
+function Card({ children, title }: PropsWithChildren&lt;{ title: string }&gt;) {
+  return &lt;div&gt;&lt;h2&gt;{title}&lt;/h2&gt;{children}&lt;/div&gt;;
+}</code></pre>
+
+        <div class="code-label">Typing hooks</div>
+        <pre><code class="language-typescript">// useState — inferred from initial value
+const [count, setCount] = useState(0);        // number
+const [user, setUser] = useState&lt;User | null&gt;(null); // explicit
+
+// useRef
+const inputRef = useRef&lt;HTMLInputElement&gt;(null);
+const timerRef = useRef&lt;ReturnType&lt;typeof setInterval&gt;&gt;(null);
+
+inputRef.current?.focus(); // optional chaining because could be null
+
+// useReducer
+type Action = 
+  | { type: "increment" }
+  | { type: "setUser"; payload: User };
+
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case "increment": return { ...state, count: state.count + 1 };
+    case "setUser":   return { ...state, user: action.payload };
+  }
+}
+
+// Event types
+const handleChange = (e: React.ChangeEvent&lt;HTMLInputElement&gt;) => {
+  setQuery(e.target.value);
+};
+const handleSubmit = (e: React.FormEvent&lt;HTMLFormElement&gt;) => {
+  e.preventDefault();
+};
+const handleClick = (e: React.MouseEvent&lt;HTMLButtonElement&gt;) => { /**/ };</code></pre>
+
+        <div class="code-label">Generic components</div>
+        <pre><code class="language-typescript">// A type-safe List component
+interface ListProps&lt;T&gt; {
+  items: T[];
+  renderItem: (item: T, index: number) => ReactNode;
+  keyExtractor: (item: T) => string | number;
+}
+
+function List&lt;T&gt;({ items, renderItem, keyExtractor }: ListProps&lt;T&gt;) {
+  return (
+    &lt;ul&gt;
+      {items.map((item, i) => (
+        &lt;li key={keyExtractor(item)}&gt;{renderItem(item, i)}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+
+// Usage — T is inferred
+&lt;List
+  items={users}
+  keyExtractor={u => u.id}
+  renderItem={u => &lt;span&gt;{u.name}&lt;/span&gt;}
+/&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-7">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Advanced Types — Mapped, Template Literal, Decorators <span class="badge badge-blue">Good to Know</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Mapped types</div>
+        <pre><code class="language-typescript">// Create a type from another by mapping over its keys
+type Mutable&lt;T&gt; = { -readonly [K in keyof T]: T[K] }; // remove readonly
+type OptionalFlags&lt;T&gt; = { [K in keyof T]?: boolean };  // all keys → boolean
+
+// Practical: API response wrapper
+type ApiResponse&lt;T&gt; = {
+  data: T;
+  status: "success" | "error";
+  timestamp: number;
+};
+
+type UserApiResponse = ApiResponse&lt;User&gt;;</code></pre>
+
+        <div class="code-label">Template literal types</div>
+        <pre><code class="language-typescript">type Direction = "top" | "right" | "bottom" | "left";
+type CSSMargin = `margin-${Direction}`; // "margin-top" | "margin-right" | ...
+
+type EventName = "click" | "focus" | "blur";
+type Handler = `on${Capitalize&lt;EventName&gt;}`; // "onClick" | "onFocus" | "onBlur"</code></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-label">Advanced TypeScript</div>
+
+  <div class="accordion" id="acc-ts-8">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">satisfies Operator &amp; const Assertions <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>satisfies (TS 4.9):</strong> Validates that a value matches a type <strong>without widening the inferred type</strong>. Unlike a type annotation, it keeps the most specific type. <code>as const</code> makes all values deeply readonly and literal-typed.</div>
+        <div class="code-label">satisfies vs type annotation</div>
+        <pre><code class="language-typescript">type Config = Record<string, string | number>;
+
+// Type annotation — widened type, loses specifics
+const config1: Config = { host: "localhost", port: 3000 };
+config1.host.toUpperCase(); // ERROR — TS thinks it's string | number
+
+// satisfies — validates type but keeps inferred type
+const config2 = {
+  host: "localhost",
+  port: 3000
+} satisfies Config;
+
+config2.host.toUpperCase(); // OK — TS knows it's string
+config2.port.toFixed(2);    // OK — TS knows it's number</code></pre>
+
+        <div class="code-label">as const — literal types</div>
+        <pre><code class="language-typescript">// Without const — types are widened
+const palette = {
+  red: [255, 0, 0],
+  green: "#00ff00",
+};
+// palette.red: number[]  ← widened
+// palette.green: string  ← widened
+
+// With as const — deeply readonly + literal types
+const palette = {
+  red: [255, 0, 0],
+  green: "#00ff00",
+} as const;
+// palette.red: readonly [255, 0, 0]  ← tuple literals
+// palette.green: "#00ff00"           ← string literal
+
+// Perfect for route definitions, enums, config
+const ROUTES = {
+  HOME:    "/",
+  USERS:   "/users",
+  PROFILE: "/profile/:id",
+} as const;
+
+type Route = typeof ROUTES[keyof typeof ROUTES];
+// Route = "/" | "/users" | "/profile/:id"</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-9">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Module Augmentation &amp; Declaration Merging <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Declaration Merging:</strong> TypeScript merges multiple declarations of the same name. <strong>Module Augmentation:</strong> Extend types from third-party libraries or add to existing modules.</div>
+        <div class="code-label">Augmenting Express Request</div>
+        <pre><code class="language-typescript">// Extend Express types to add user to request
+// In types/express.d.ts
+import { User } from "./models";
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: User;          // added by auth middleware
+      requestId: string;    // added by logging middleware
+    }
+  }
+}
+
+// Now in your middleware:
+app.use((req, res, next) => {
+  req.requestId = crypto.randomUUID(); // TS knows this exists
+  next();
+});
+
+// And in route handlers:
+app.get("/profile", (req, res) => {
+  const userId = req.user?.id; // fully typed ✓
+});</code></pre>
+
+        <div class="code-label">Augmenting Window global</div>
+        <pre><code class="language-typescript">// Add custom properties to window
+declare global {
+  interface Window {
+    analytics: {
+      track: (event: string, properties?: Record<string, unknown>) => void;
+    };
+    __APP_VERSION__: string;
+  }
+}
+
+window.analytics.track("page_view", { path: "/home" }); // typed ✓</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-ts-10">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'ts')">
+      <div class="accordion-title">Advanced Patterns — Builder, Fluent API, Branded Types <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Branded types — prevent primitive mix-ups</div>
+        <pre><code class="language-typescript">// Prevent passing UserId where OrderId is expected — both are strings!
+type UserId  = string & { readonly __brand: 'UserId'  };
+type OrderId = string & { readonly __brand: 'OrderId' };
+
+function createUserId(id: string): UserId {
+  return id as UserId;
+}
+
+function fetchUser(id: UserId) { /* ... */ }
+function fetchOrder(id: OrderId) { /* ... */ }
+
+const uid: UserId  = createUserId("u-123");
+const oid: OrderId = "o-456" as OrderId;
+
+fetchUser(uid);  // ✓
+fetchUser(oid);  // ERROR — OrderId is not assignable to UserId</code></pre>
+
+        <div class="code-label">Builder pattern with TypeScript</div>
+        <pre><code class="language-typescript">class QueryBuilder<T> {
+  private conditions: string[] = [];
+  private limitVal?: number;
+  private orderByVal?: string;
+
+  where(condition: string): this {
+    this.conditions.push(condition);
+    return this; // return this for chaining
+  }
+
+  limit(n: number): this {
+    this.limitVal = n;
+    return this;
+  }
+
+  orderBy(field: keyof T & string, dir: 'ASC' | 'DESC' = 'ASC'): this {
+    this.orderByVal = `${field} ${dir}`;
+    return this;
+  }
+
+  build(): string {
+    let query = `SELECT * FROM table`;
+    if (this.conditions.length) query += ` WHERE ${this.conditions.join(' AND ')}`;
+    if (this.orderByVal) query += ` ORDER BY ${this.orderByVal}`;
+    if (this.limitVal)   query += ` LIMIT ${this.limitVal}`;
+    return query;
+  }
+}
+
+const query = new QueryBuilder<User>()
+  .where("age > 18")
+  .where("active = true")
+  .orderBy("name")
+  .limit(10)
+  .build();</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end TS tab -->
+
+
+<!-- ==================== REACT ==================== -->
+<div id="tab-react" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">React — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="react-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="react-count">0 / 8 read</div>
+  </div>
+
+  <div class="section-label">Hooks — Deep Understanding Required</div>
+
+  <div class="accordion" id="acc-react-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">useState &amp; useReducer <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">useState — batching in React 18</div>
+        <pre><code class="language-jsx">import { useState } from "react";
+
+// Functional updates — use when new state depends on previous
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  const increment = () => {
+    // WRONG — both read the same stale count
+    setCount(count + 1);
+    setCount(count + 1); // count is still 0!
+
+    // CORRECT — functional update always gets latest state
+    setCount(prev => prev + 1);
+    setCount(prev => prev + 1); // count = 2 ✓
+  };
+
+  // React 18: automatic batching — both updates render once
+  const handleClick = () => {
+    setCount(c => c + 1);  // } batched into
+    setName("new");         // } one re-render
+  };
+  return &lt;button onClick={increment}&gt;{count}&lt;/button&gt;;
+}</code></pre>
+
+        <div class="code-label">useReducer — when state logic is complex</div>
+        <pre><code class="language-jsx">// Use useReducer when:
+// - Next state depends on previous
+// - Multiple sub-values
+// - State transitions are complex
+
+const initialState = { count: 0, step: 1, history: [] };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return {
+        ...state,
+        count: state.count + state.step,
+        history: [...state.history, state.count]
+      };
+    case "setStep":
+      return { ...state, step: action.payload };
+    case "reset":
+      return initialState;
+    default:
+      throw new Error(`Unknown action: ${action.type}`);
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Count: {state.count}&lt;/p&gt;
+      &lt;button onClick={() => dispatch({ type: "increment" })}&gt;+&lt;/button&gt;
+      &lt;button onClick={() => dispatch({ type: "setStep", payload: 5 })}&gt;Step 5&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">useEffect — The Trap-Heavy Hook <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> <code>useEffect</code> runs <strong>after</strong> the render is committed to the DOM. It's for synchronizing with external systems: API calls, subscriptions, timers, manual DOM manipulation. React 18 with StrictMode runs effects twice in development.</div>
+        <div class="code-label">Dependency array rules</div>
+        <pre><code class="language-jsx">// No array — runs after EVERY render
+useEffect(() => { document.title = `Count: ${count}`; });
+
+// Empty array — runs ONCE after mount
+useEffect(() => { fetchUser(); }, []);
+
+// With deps — runs when count or userId changes
+useEffect(() => { fetchPosts(userId); }, [userId]);
+
+// THE MOST IMPORTANT: cleanup function
+useEffect(() => {
+  const subscription = api.subscribe(userId, handleData);
+  const timer = setInterval(poll, 5000);
+
+  // Cleanup: runs before next effect AND on unmount
+  return () => {
+    subscription.unsubscribe();
+    clearInterval(timer);
+  };
+}, [userId]);</code></pre>
+
+        <div class="code-label">Common useEffect mistakes</div>
+        <pre><code class="language-jsx">// MISTAKE 1: Missing dependency (stale closure)
+useEffect(() => {
+  fetchData(userId); // userId not in deps — stale value!
+}, []); // ESLint will warn about this
+
+// MISTAKE 2: Object/function in deps causes infinite loop
+useEffect(() => {
+  fetchUser(config); // config is new object every render
+}, [config]); // infinite loop!
+
+// FIX: useMemo/useCallback or move constant outside component
+const config = useMemo(() => ({ userId }), [userId]);
+
+// MISTAKE 3: Async directly in useEffect
+useEffect(async () => { // Don't do this!
+  const data = await fetchData();
+}, []);
+
+// FIX: Define async inside
+useEffect(() => {
+  let cancelled = false;
+  async function load() {
+    const data = await fetchData();
+    if (!cancelled) setData(data); // prevent state update on unmounted
+  }
+  load();
+  return () => { cancelled = true; };
+}, []);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">useMemo &amp; useCallback — When NOT to Use <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> <code>useMemo</code> memoizes a <strong>computed value</strong>. <code>useCallback</code> memoizes a <strong>function</strong>. Both re-compute only when dependencies change. They are <strong>performance optimizations</strong> — not semantic guarantees.</div>
+        <div class="code-label">When to use</div>
+        <pre><code class="language-jsx">// useMemo — expensive computation
+const sortedUsers = useMemo(() => {
+  return users
+    .filter(u => u.active)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}, [users]); // only recomputes when 'users' changes
+
+// useCallback — stable function reference for:
+// 1. Passed as prop to React.memo child
+// 2. Used in useEffect deps
+const handleDelete = useCallback((id) => {
+  setUsers(prev => prev.filter(u => u.id !== id));
+}, []); // stable reference — no deps needed</code></pre>
+
+        <div class="code-label">When NOT to use (common mistake)</div>
+        <pre><code class="language-jsx">// DON'T memoize cheap operations — adds overhead
+const doubled = useMemo(() => count * 2, [count]); // pointless
+
+// DON'T useCallback every function
+const handleClick = useCallback(() => {
+  setOpen(true); // no props or effects depend on this
+}, []); // useless — just write the function normally
+
+// useMemo is worth it when:
+// - Computation takes > 1ms (test with profiler)
+// - Used in React.memo child
+// - Listed in useEffect deps
+
+// React.memo — skip re-render if props unchanged
+const UserCard = React.memo(({ user, onDelete }) => {
+  return &lt;div&gt;{user.name}&lt;button onClick={() =&gt; onDelete(user.id)}&gt;X&lt;/button&gt;&lt;/div&gt;;
+});
+// Works correctly only if onDelete is memoized with useCallback</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">Custom Hooks — Reusable Logic <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Custom hooks are JavaScript functions that start with <code>use</code> and can call other hooks. They let you extract stateful logic from components into reusable functions without changing the component tree.</div>
+        <div class="code-label">useFetch hook</div>
+        <pre><code class="language-jsx">function useFetch&lt;T&gt;(url: string) {
+  const [data, setData] = useState&lt;T | null&gt;(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState&lt;Error | null&gt;(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    
+    fetch(url)
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => { if (!cancelled) setData(data); })
+      .catch(err => { if (!cancelled) setError(err); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+
+    return () => { cancelled = true; };
+  }, [url]);
+
+  return { data, loading, error };
+}
+
+// Usage
+function UserList() {
+  const { data: users, loading, error } = useFetch&lt;User[]&gt;("/api/users");
+  if (loading) return &lt;Spinner /&gt;;
+  if (error) return &lt;Error msg={error.message} /&gt;;
+  return &lt;ul&gt;{users?.map(u => &lt;li key={u.id}&gt;{u.name}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre>
+
+        <div class="code-label">useDebounce &amp; useLocalStorage</div>
+        <pre><code class="language-jsx">// useDebounce
+function useDebounce&lt;T&gt;(value: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedValue(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return debouncedValue;
+}
+
+// useLocalStorage
+function useLocalStorage&lt;T&gt;(key: string, initialValue: T) {
+  const [storedValue, setStoredValue] = useState&lt;T&gt;(() => {
+    try {
+      const item = window.localStorage.getItem(key);
+      return item ? JSON.parse(item) : initialValue;
+    } catch { return initialValue; }
+  });
+
+  const setValue = (value: T | ((prev: T) => T)) => {
+    try {
+      const val = value instanceof Function ? value(storedValue) : value;
+      setStoredValue(val);
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) { console.error(e); }
+  };
+
+  return [storedValue, setValue] as const;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">React Performance Optimization <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Code splitting &amp; lazy loading</div>
+        <pre><code class="language-jsx">import { lazy, Suspense } from "react";
+
+// Lazy load heavy components
+const Dashboard = lazy(() => import("./Dashboard"));
+const ReportEditor = lazy(() => import("./ReportEditor"));
+
+function App() {
+  return (
+    &lt;Suspense fallback={&lt;LoadingSpinner /&gt;}&gt;
+      &lt;Dashboard /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+
+// Route-based splitting (React Router)
+const routes = [
+  { path: "/", component: lazy(() => import("./Home")) },
+  { path: "/dashboard", component: lazy(() => import("./Dashboard")) },
+];</code></pre>
+
+        <div class="code-label">Virtual lists for large data</div>
+        <pre><code class="language-jsx">// Never render 10,000 items — use virtualization
+import { FixedSizeList } from "react-window";
+
+function VirtualList({ items }) {
+  const Row = ({ index, style }) => (
+    &lt;div style={style}&gt;{items[index].name}&lt;/div&gt;
+  );
+
+  return (
+    &lt;FixedSizeList
+      height={600}
+      itemCount={items.length}
+      itemSize={50}
+      width="100%"
+    &gt;
+      {Row}
+    &lt;/FixedSizeList&gt;
+  );
+}</code></pre>
+
+        <div class="code-label">Key prop correctly</div>
+        <pre><code class="language-jsx">// WRONG — index as key breaks state with reordering
+items.map((item, index) => &lt;Item key={index} item={item} /&gt;);
+
+// CORRECT — stable unique id
+items.map(item => &lt;Item key={item.id} item={item} /&gt;);
+
+// When index is OK: static list, no reordering, no state in items
+["one", "two", "three"].map((s, i) => &lt;li key={i}&gt;{s}&lt;/li&gt;); // fine</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-6">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">State Management — Context vs Redux vs Zustand <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>When to use what:</strong>
+          <ul>
+            <li><strong>useState/useReducer</strong> — component-local state. First choice.</li>
+            <li><strong>Context API</strong> — infrequently updated shared state (theme, auth user, locale). Not for high-frequency updates.</li>
+            <li><strong>Zustand / Jotai</strong> — lightweight global state, no boilerplate. Good for mid-size apps.</li>
+            <li><strong>Redux Toolkit</strong> — large enterprise apps, complex state machines, time-travel debugging.</li>
+            <li><strong>React Query / TanStack Query</strong> — server state: fetching, caching, revalidation. Not client state.</li>
+          </ul>
+        </div>
+        <div class="code-label">Context API — correct pattern</div>
+        <pre><code class="language-jsx">// Split context for value and dispatch (prevents over-rendering)
+const ThemeContext = createContext&lt;Theme&gt;("light");
+const ThemeDispatch = createContext&lt;(t: Theme) => void&gt;(() => {});
+
+function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState&lt;Theme&gt;("light");
+  return (
+    &lt;ThemeContext.Provider value={theme}&gt;
+      &lt;ThemeDispatch.Provider value={setTheme}&gt;
+        {children}
+      &lt;/ThemeDispatch.Provider&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// Custom hook for clean access
+const useTheme = () => useContext(ThemeContext);
+const useSetTheme = () => useContext(ThemeDispatch);</code></pre>
+
+        <div class="code-label">Zustand — minimal global store</div>
+        <pre><code class="language-typescript">import { create } from "zustand";
+
+interface AuthStore {
+  user: User | null;
+  login:  (user: User) => void;
+  logout: () => void;
+}
+
+const useAuthStore = create&lt;AuthStore&gt;((set) => ({
+  user: null,
+  login:  (user) => set({ user }),
+  logout: ()     => set({ user: null }),
+}));
+
+// Usage in any component — no Provider needed!
+function Header() {
+  const user   = useAuthStore(state => state.user);
+  const logout = useAuthStore(state => state.logout);
+  return &lt;button onClick={logout}&gt;{user?.name}&lt;/button&gt;;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-7">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">React Architecture Patterns <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Compound components pattern</div>
+        <pre><code class="language-jsx">// Context shared internally between compound components
+const SelectContext = createContext(null);
+
+function Select({ children, onChange }) {
+  const [value, setValue] = useState(null);
+  const handleSelect = (val) => { setValue(val); onChange?.(val); };
+  return (
+    &lt;SelectContext.Provider value={{ value, onSelect: handleSelect }}&gt;
+      &lt;div className="select"&gt;{children}&lt;/div&gt;
+    &lt;/SelectContext.Provider&gt;
+  );
+}
+
+Select.Option = function Option({ value, children }) {
+  const { value: selected, onSelect } = useContext(SelectContext);
+  return (
+    &lt;div className={selected === value ? "active" : ""} onClick={() => onSelect(value)}&gt;
+      {children}
+    &lt;/div&gt;
+  );
+};
+
+// Usage — expressive, flexible API
+&lt;Select onChange={setRole}&gt;
+  &lt;Select.Option value="admin"&gt;Administrator&lt;/Select.Option&gt;
+  &lt;Select.Option value="user"&gt;User&lt;/Select.Option&gt;
+&lt;/Select&gt;</code></pre>
+
+        <div class="code-label">Error Boundaries</div>
+        <pre><code class="language-jsx">class ErrorBoundary extends React.Component {
+  state = { hasError: false, error: null };
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, info) {
+    logToSentry(error, info); // log to monitoring service
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback || &lt;h2&gt;Something went wrong.&lt;/h2&gt;;
+    }
+    return this.props.children;
+  }
+}
+
+// Usage
+&lt;ErrorBoundary fallback={&lt;ErrorPage /&gt;}&gt;
+  &lt;Dashboard /&gt;
+&lt;/ErrorBoundary&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-8">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">React 18 New Features <span class="badge badge-blue">Good to Know</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          React 18 brought concurrent rendering features. Key ones to know at a lead level:
+        </div>
+        <div class="code-label">useTransition &amp; startTransition</div>
+        <pre><code class="language-jsx">// Mark state updates as non-urgent — keep UI responsive
+import { useTransition, useState } from "react";
+
+function SearchPage() {
+  const [query, setQuery]   = useState("");
+  const [results, setResults] = useState([]);
+  const [isPending, startTransition] = useTransition();
+
+  const handleInput = (e) => {
+    setQuery(e.target.value); // urgent — update input immediately
+
+    startTransition(() => {
+      // non-urgent — can be interrupted by urgent updates
+      setResults(expensiveSearch(e.target.value));
+    });
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;input onChange={handleInput} value={query} /&gt;
+      {isPending ? &lt;Spinner /&gt; : &lt;ResultsList items={results} /&gt;}
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+        <div class="code-label">useDeferredValue</div>
+        <pre><code class="language-jsx">// Defer a non-urgent value — keeps interaction responsive
+function SearchResults({ query }) {
+  const deferredQuery = useDeferredValue(query);
+  // deferredQuery lags behind query — triggers low-priority re-render
+  const results = useMemo(() => expensiveFilter(deferredQuery), [deferredQuery]);
+  return &lt;ResultsList items={results} /&gt;;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-label">Advanced React</div>
+
+  <div class="accordion" id="acc-react-9">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">forwardRef &amp; useImperativeHandle <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>forwardRef</strong> lets a parent component pass a <code>ref</code> down to a child's DOM node. <strong>useImperativeHandle</strong> lets the child customise what the parent sees when they access that ref — exposing only specific methods instead of the entire DOM node.</div>
+        <div class="code-label">forwardRef — expose DOM node</div>
+        <pre><code class="language-tsx">import { forwardRef, useRef } from "react";
+
+interface InputProps {
+  label: string;
+  placeholder?: string;
+}
+
+// forwardRef wraps component so parent can access the inner input DOM node
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ label, placeholder }, ref) => (
+    <div>
+      <label>{label}</label>
+      <input ref={ref} placeholder={placeholder} />
+    </div>
+  )
+);
+
+// Parent usage
+function Form() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <Input ref={inputRef} label="Email" />
+      <button onClick={() => inputRef.current?.focus()}>Focus Input</button>
+    </>
+  );
+}</code></pre>
+
+        <div class="code-label">useImperativeHandle — expose custom API</div>
+        <pre><code class="language-tsx">interface VideoPlayerHandle {
+  play:  () => void;
+  pause: () => void;
+  seek:  (time: number) => void;
+}
+
+const VideoPlayer = forwardRef<VideoPlayerHandle, { src: string }>(
+  ({ src }, ref) => {
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    // Only expose specific methods — not the full DOM node
+    useImperativeHandle(ref, () => ({
+      play:  () => videoRef.current?.play(),
+      pause: () => videoRef.current?.pause(),
+      seek:  (t)  => { if (videoRef.current) videoRef.current.currentTime = t; }
+    }), []);
+
+    return <video ref={videoRef} src={src} />;
+  }
+);
+
+// Parent can only call play/pause/seek — DOM node is encapsulated
+function App() {
+  const playerRef = useRef<VideoPlayerHandle>(null);
+  return (
+    <>
+      <VideoPlayer ref={playerRef} src="/movie.mp4" />
+      <button onClick={() => playerRef.current?.play()}>Play</button>
+    </>
+  );
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-10">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">React Portals — Render Outside Root <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Portals</strong> render children into a different DOM node than the parent — but they still behave as if they're inside the React tree (events bubble up normally, context is shared). Used for modals, tooltips, dropdowns — anything that needs to break out of overflow:hidden or z-index stacking.</div>
+        <div class="code-label">Portal implementation</div>
+        <pre><code class="language-tsx">import { createPortal } from "react-dom";
+
+interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+function Modal({ isOpen, onClose, children }: ModalProps) {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden"; // prevent scroll
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  // Renders to document.body, not inside component's DOM parent
+  return createPortal(
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        {children}
+      </div>
+    </div>,
+    document.body // target DOM node
+  );
+}
+
+// Usage — modal renders at body level but events still work in React tree
+function App() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ overflow: "hidden" }}> {/* Portal escapes this! */}
+      <button onClick={() => setOpen(true)}>Open Modal</button>
+      <Modal isOpen={open} onClose={() => setOpen(false)}>
+        <h2>Hello from portal</h2>
+      </Modal>
+    </div>
+  );
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-11">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">React Server Components — Concept &amp; Architecture <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>React Server Components (RSC)</strong> run <strong>exclusively on the server</strong> — they never ship to the browser. They can access databases/APIs directly, have zero bundle impact, but cannot use hooks or browser APIs. Client components use <code>'use client'</code> directive.</div>
+        <div class="explain-block">
+          <strong>Key mental model:</strong>
+          <ul>
+            <li><strong>Server Components</strong> — fetch data directly, no JS in bundle, no interactivity</li>
+            <li><strong>Client Components</strong> — marked with <code>'use client'</code>, can use hooks, events, browser APIs</li>
+            <li><strong>Shared components</strong> — no directive, used in both but can't use client-only features</li>
+            <li>Server Components CAN render Client Components as children</li>
+            <li>Client Components CANNOT render Server Components (except via children prop)</li>
+          </ul>
+        </div>
+        <div class="code-label">Server Component (Next.js App Router)</div>
+        <pre><code class="language-tsx">// No 'use client' — this runs on server only
+// Can use async/await directly, access DB, filesystem
+async function UserProfile({ userId }: { userId: string }) {
+  // Direct DB query — no API route needed, no fetch waterfall
+  const user = await db.users.findUnique({ where: { id: userId } });
+
+  return (
+    <div>
+      <h1>{user.name}</h1>
+      {/* Client component as child — OK */}
+      <FollowButton userId={userId} />
+    </div>
+  );
+}</code></pre>
+
+        <div class="code-label">Client Component</div>
+        <pre><code class="language-tsx">'use client'; // marks this and all children as client-side
+
+import { useState } from "react";
+
+function FollowButton({ userId }: { userId: string }) {
+  const [following, setFollowing] = useState(false);
+
+  async function handleFollow() {
+    await fetch(`/api/follow/${userId}`, { method: 'POST' });
+    setFollowing(true);
+  }
+
+  return (
+    <button onClick={handleFollow}>
+      {following ? "Following" : "Follow"}
+    </button>
+  );
+}</code></pre>
+        <div class="warn-box">This is the biggest shift in React's architecture in years. Even if you haven't used it, being able to explain the model will impress interviewers significantly.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-react-12">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'react')">
+      <div class="accordion-title">React Query / TanStack Query — Server State <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>React Query</strong> manages <strong>server state</strong> — data that lives on the server and needs to be fetched, cached, synchronized, and updated. It replaces <code>useEffect + useState</code> for API calls with a declarative, caching-first API.</div>
+        <div class="code-label">Core usage</div>
+        <pre><code class="language-tsx">import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
+// useQuery — fetch & cache data
+function UserList() {
+  const { data: users, isLoading, error, refetch } = useQuery({
+    queryKey: ['users'],          // cache key — same key = same cache
+    queryFn: () => fetch('/api/users').then(r => r.json()),
+    staleTime: 5 * 60 * 1000,    // data fresh for 5 minutes
+    gcTime: 10 * 60 * 1000,      // keep in cache for 10 minutes unused
+    retry: 3,                     // retry failed queries 3 times
+  });
+
+  if (isLoading) return <Spinner />;
+  if (error)     return <Error />;
+  return <ul>{users.map(u => <li key={u.id}>{u.name}</li>)}</ul>;
+}
+
+// useMutation — create/update/delete + invalidate cache
+function AddUser() {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: (newUser) => fetch('/api/users', {
+      method: 'POST',
+      body: JSON.stringify(newUser)
+    }).then(r => r.json()),
+
+    onSuccess: () => {
+      // Invalidate and refetch users list
+      queryClient.invalidateQueries({ queryKey: ['users'] });
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  return (
+    <button onClick={() => mutation.mutate({ name: "New User" })}>
+      {mutation.isPending ? "Adding..." : "Add User"}
+    </button>
+  );
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end React tab -->
+
+
+<!-- ==================== NODE.JS ==================== -->
+<div id="tab-node" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">Node.js — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="node-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="node-count">0 / 5 read</div>
+  </div>
+
+  <div class="section-label">Core Concepts</div>
+
+  <div class="accordion" id="acc-node-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'node')">
+      <div class="accordion-title">Event-Driven, Non-Blocking I/O Model <span class="badge badge-blue">Refresh</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Node.js uses a single-threaded event loop backed by <strong>libuv</strong> (C library) for non-blocking I/O. Instead of blocking a thread while waiting for I/O, Node registers a callback and continues processing. This makes it highly efficient for I/O-intensive tasks.</div>
+        <div class="code-label">The event loop in Node</div>
+        <pre><code class="language-javascript">// Node processes phases in order:
+// 1. timers — setTimeout, setInterval callbacks
+// 2. pending callbacks — deferred I/O callbacks
+// 3. idle/prepare — internal
+// 4. poll — new I/O events (blocking here if needed)
+// 5. check — setImmediate callbacks
+// 6. close — close event callbacks
+
+// setImmediate vs setTimeout(fn, 0)
+setImmediate(() => console.log("check phase"));
+setTimeout(() => console.log("timer phase"), 0);
+// In main module: order is non-deterministic
+// Inside I/O callback: setImmediate always runs first
+
+// process.nextTick — runs BEFORE any I/O or timers (microtask)
+process.nextTick(() => console.log("nextTick — before I/O"));</code></pre>
+
+        <div class="code-label">CommonJS vs ES Modules</div>
+        <pre><code class="language-javascript">// CommonJS (traditional Node)
+const fs   = require("fs");
+const path = require("path");
+module.exports = { myFunction };
+exports.helper = () => {};
+
+// ES Modules (modern, .mjs or "type":"module" in package.json)
+import fs from "fs";
+import { readFile } from "fs/promises";
+export const myFunction = () => {};
+export default class MyClass {}
+
+// Dynamic import (works in both)
+const module = await import("./heavy-module.js");</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-node-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'node')">
+      <div class="accordion-title">Core Modules — fs, path, http <span class="badge badge-blue">Refresh</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">File system (fs/promises)</div>
+        <pre><code class="language-javascript">import { readFile, writeFile, mkdir, readdir } from "fs/promises";
+import path from "path";
+
+// Reading a file
+const content = await readFile("./data.json", "utf-8");
+const data    = JSON.parse(content);
+
+// Writing a file
+await writeFile("./output.json", JSON.stringify(data, null, 2));
+
+// Path utilities
+const dir = path.dirname("/home/user/file.txt");   // "/home/user"
+const ext = path.extname("report.pdf");            // ".pdf"
+const abs = path.resolve("./src", "index.ts");     // absolute path
+const rel = path.join(__dirname, "assets", "img"); // OS-safe join
+
+// __dirname equivalent in ESM
+import { fileURLToPath } from "url";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));</code></pre>
+
+        <div class="code-label">Simple HTTP server</div>
+        <pre><code class="language-javascript">import http from "http";
+
+const server = http.createServer((req, res) => {
+  if (req.method === "GET" && req.url === "/health") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ status: "ok" }));
+  } else {
+    res.writeHead(404);
+    res.end("Not found");
+  }
+});
+
+server.listen(3000, () => console.log("Server on port 3000"));</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-node-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'node')">
+      <div class="accordion-title">Express.js — BFF Pattern for Frontend <span class="badge badge-blue">Refresh</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>BFF (Backend For Frontend):</strong> A Node/Express layer that sits between the frontend and microservices. It aggregates multiple API calls, transforms data to match UI needs, handles auth cookies, and reduces over-fetching. As a lead frontend engineer, this is where your Node.js knowledge matters most.</div>
+        <div class="code-label">Express BFF example</div>
+        <pre><code class="language-javascript">import express from "express";
+import cors from "cors";
+
+const app = express();
+app.use(express.json());
+app.use(cors({ origin: process.env.CLIENT_URL }));
+
+// Middleware
+const authMiddleware = (req, res, next) => {
+  const token = req.headers.authorization?.split(" ")[1];
+  if (!token) return res.status(401).json({ error: "Unauthorized" });
+  req.user = verifyToken(token);
+  next();
+};
+
+// Route aggregating multiple services
+app.get("/api/dashboard", authMiddleware, async (req, res) => {
+  try {
+    const [user, stats, notifications] = await Promise.all([
+      userService.getUser(req.user.id),
+      analyticsService.getStats(req.user.id),
+      notificationService.get(req.user.id),
+    ]);
+    // Shape response to exactly what frontend needs
+    res.json({ user, stats, notifications });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.listen(4000);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-node-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'node')">
+      <div class="accordion-title">npm, package.json &amp; Build Tooling <span class="badge badge-blue">Refresh</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">package.json — important fields</div>
+        <pre><code class="language-json">{
+  "name": "my-app",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev":   "vite",
+    "build": "tsc && vite build",
+    "test":  "vitest run",
+    "lint":  "eslint src --ext .ts,.tsx",
+    "prepare": "husky install"
+  },
+  "dependencies": { "react": "^18.2.0" },
+  "devDependencies": { "typescript": "^5.0.0", "vite": "^5.0.0" },
+  "engines": { "node": ">=18.0.0" },
+  "exports": {
+    ".": { "import": "./dist/index.js", "require": "./dist/index.cjs" }
+  }
+}</code></pre>
+
+        <div class="code-label">Nx workspace — mentioned in JD</div>
+        <pre><code class="language-bash"># Nx is a build system for monorepos
+# Key concepts:
+# - Workspace with multiple apps/libs
+# - Dependency graph — knows what changed
+# - Affected commands — only run tasks on changed code
+# - Caching — never rebuild what didn't change
+
+nx build my-app        # build specific app
+nx test my-lib         # test specific library
+nx affected:test       # only test changed projects
+nx graph               # visualize dependency graph
+nx generate @nx/react:component MyComponent --project=my-app</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-node-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'node')">
+      <div class="accordion-title">Streams &amp; Buffers (Conceptual) <span class="badge badge-blue">Know Concept</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Streams</strong> are collections of data that might not be available all at once. Instead of loading everything into memory, streams process data in chunks. Types: Readable, Writable, Duplex, Transform.</div>
+        <div class="code-label">Stream example</div>
+        <pre><code class="language-javascript">import { createReadStream, createWriteStream } from "fs";
+import { createGzip } from "zlib";
+
+// Pipe: readable → transform → writable (no full file in memory)
+createReadStream("large-file.txt")
+  .pipe(createGzip())
+  .pipe(createWriteStream("large-file.txt.gz"))
+  .on("finish", () => console.log("Compressed!"));
+
+// Why streams matter for frontend: 
+// SSR streaming with React (React 18 renderToPipeableStream)
+// File upload/download handling
+// Webpack/Vite build pipelines use streams internally</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Node tab -->
+
+
+<!-- ==================== SYSTEM DESIGN ==================== -->
+<div id="tab-system" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">System Design — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="system-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="system-count">0 / 6 read</div>
+  </div>
+
+  <div class="section-label">Frontend System Design</div>
+
+  <div class="accordion" id="acc-system-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Design a Component Library <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>How to answer:</strong> Talk about Atomic Design (atoms → molecules → organisms → templates → pages), design tokens for theming, accessibility (WCAG), API design for components, versioning, and documentation.</div>
+        <div class="explain-block">
+          <strong>Key design decisions to mention:</strong>
+          <ul>
+            <li><strong>Design tokens</strong> — CSS variables or JS constants for colors, spacing, typography</li>
+            <li><strong>Polymorphic components</strong> — Button that renders as anchor when href provided</li>
+            <li><strong>Accessibility first</strong> — ARIA attributes, keyboard nav, focus management</li>
+            <li><strong>Composition over props</strong> — children API vs prop explosion</li>
+            <li><strong>Tree shaking</strong> — each component importable individually</li>
+            <li><strong>Story-driven dev</strong> — Storybook for isolation and documentation</li>
+          </ul>
+        </div>
+        <div class="code-label">Component API design</div>
+        <pre><code class="language-tsx">// BAD: Too many props (prop explosion)
+&lt;Button
+  label="Submit"
+  iconLeft="arrow"
+  iconRight="chevron"
+  iconSize={16}
+  iconColor="blue"
+  isLoading={true}
+  loadingText="..."
+/&gt;
+
+// GOOD: Composition with slots
+&lt;Button isLoading={isLoading} aria-label="Submit form"&gt;
+  &lt;Icon name="arrow" /&gt;
+  Submit
+  &lt;Icon name="chevron" /&gt;
+&lt;/Button&gt;
+
+// Design token example (CSS)
+:root {
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --radius-md: 8px;
+  --font-size-sm: 0.875rem;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-system-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Micro-Frontend Architecture <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Definition:</strong> Micro-frontends extend microservices to the frontend — each team owns a vertical slice of the UI (their own repo, framework, deployment). They're composed into a single app via a shell/host application.</div>
+        <div class="explain-block">
+          <strong>Approaches:</strong>
+          <ul>
+            <li><strong>Module Federation (Webpack 5)</strong> — share code at runtime, lazy-load remote modules. Most common approach.</li>
+            <li><strong>iframes</strong> — full isolation, but poor UX and communication is hard</li>
+            <li><strong>Web Components</strong> — framework-agnostic, good for leaf components</li>
+            <li><strong>Build-time integration</strong> — publish as npm packages, less independence</li>
+          </ul>
+          <strong>Challenges to mention:</strong>
+          <ul>
+            <li>Shared state and communication between MFEs</li>
+            <li>Duplicate dependencies (multiple React instances)</li>
+            <li>CSS isolation (scoped styles, CSS modules)</li>
+            <li>Auth and routing at shell level</li>
+          </ul>
+        </div>
+        <div class="code-label">Module Federation config</div>
+        <pre><code class="language-javascript">// Host (shell) webpack config
+new ModuleFederationPlugin({
+  name: "shell",
+  remotes: {
+    checkout: "checkout@https://checkout.example.com/remoteEntry.js",
+    catalog:  "catalog@https://catalog.example.com/remoteEntry.js",
+  },
+  shared: { react: { singleton: true }, "react-dom": { singleton: true } }
+});
+
+// Remote (checkout) webpack config
+new ModuleFederationPlugin({
+  name: "checkout",
+  filename: "remoteEntry.js",
+  exposes: {
+    "./CheckoutFlow": "./src/CheckoutFlow",
+    "./CartIcon":     "./src/CartIcon",
+  },
+  shared: { react: { singleton: true } }
+});
+
+// Consuming in shell
+const CheckoutFlow = lazy(() => import("checkout/CheckoutFlow"));</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-system-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Core Web Vitals &amp; Performance Architecture <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>Core Web Vitals (Google's performance metrics):</strong>
+          <ul>
+            <li><strong>LCP (Largest Contentful Paint)</strong> — loading performance. Target: &lt;2.5s. Fix: preload key assets, optimize images, reduce TTFB.</li>
+            <li><strong>FID/INP (Interaction to Next Paint)</strong> — responsiveness. Target: &lt;200ms. Fix: break up long tasks, use web workers, defer non-critical JS.</li>
+            <li><strong>CLS (Cumulative Layout Shift)</strong> — visual stability. Target: &lt;0.1. Fix: reserve space for images/ads, avoid inserting DOM above content.</li>
+          </ul>
+          <strong>Performance techniques:</strong>
+          <ul>
+            <li>Code splitting — React.lazy + Suspense per route</li>
+            <li>Preloading — &lt;link rel="preload"&gt; for critical assets</li>
+            <li>Image optimization — WebP/AVIF, srcset, lazy loading</li>
+            <li>Service Workers — cache-first strategies for repeat visits</li>
+            <li>Tree shaking — remove dead code at build time</li>
+            <li>Bundle analysis — webpack-bundle-analyzer to find bloat</li>
+          </ul>
+        </div>
+        <div class="code-label">Caching strategies</div>
+        <pre><code class="language-javascript">// HTTP Cache headers for static assets (set on CDN/server)
+// Cache-Control: public, max-age=31536000, immutable
+// (for hashed filenames like main.abc123.js)
+
+// Service Worker — cache-first strategy
+self.addEventListener("fetch", event => {
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      return cached || fetch(event.request).then(response => {
+        const clone = response.clone();
+        caches.open("v1").then(cache => cache.put(event.request, clone));
+        return response;
+      });
+    })
+  );
+});</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-system-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Frontend Security — XSS, CSRF, CSP <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">XSS Prevention</div>
+        <pre><code class="language-javascript">// XSS (Cross-Site Scripting) — injecting malicious scripts
+// React escapes by default. DANGER is innerHTML:
+
+// DANGEROUS
+element.innerHTML = userInput; // if input = &lt;script&gt;stealCookies()&lt;/script&gt;
+
+// SAFE — React escapes this automatically
+&lt;div&gt;{userInput}&lt;/div&gt;
+
+// When you MUST use dangerouslySetInnerHTML:
+import DOMPurify from "dompurify";
+const clean = DOMPurify.sanitize(userInput);
+&lt;div dangerouslySetInnerHTML={{ __html: clean }} /&gt;</code></pre>
+
+        <div class="code-label">CSRF & Authentication</div>
+        <pre><code class="language-javascript">// CSRF — forging requests using victim's session
+// Mitigation 1: SameSite cookies
+Set-Cookie: sessionId=abc; SameSite=Strict; Secure; HttpOnly
+
+// Mitigation 2: CSRF token in form/header
+headers: {
+  "X-CSRF-Token": document.cookie.match(/csrf=([^;]+)/)?.[1]
+}
+
+// Secure token storage
+// NEVER store sensitive tokens in localStorage — XSS can steal them
+// PREFER: httpOnly cookies (not accessible to JS)
+// OK for non-sensitive: memory/sessionStorage</code></pre>
+
+        <div class="code-label">Content Security Policy</div>
+        <pre><code class="language-http">// CSP header — whitelist allowed sources
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self' https://cdnjs.cloudflare.com;
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data: https:;
+  connect-src 'self' https://api.example.com;
+  font-src 'self' https://fonts.gstatic.com</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-system-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">SSR vs CSR vs SSG — Rendering Strategies <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <ul>
+            <li><strong>CSR (Client-Side Rendering)</strong> — React default. Browser downloads JS, runs it, renders. Slow initial load, fast navigation. Bad SEO. Good for: dashboards, authenticated apps.</li>
+            <li><strong>SSR (Server-Side Rendering)</strong> — HTML generated per request on server (Next.js). Fast initial load, good SEO. Higher server costs. Good for: e-commerce, content sites.</li>
+            <li><strong>SSG (Static Site Generation)</strong> — HTML pre-built at deploy time. Fastest, cheapest. Can't be dynamic. Good for: marketing sites, docs, blogs.</li>
+            <li><strong>ISR (Incremental Static Regeneration)</strong> — Next.js. SSG + auto-regeneration at intervals. Best of both worlds for mostly-static data.</li>
+            <li><strong>Streaming SSR</strong> — React 18. Send HTML in chunks as ready, hydrate progressively. Great UX.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-system-6">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Accessibility (a11y) Best Practices <span class="badge badge-blue">Good to Know</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Accessibility in React</div>
+        <pre><code class="language-jsx">// 1. Semantic HTML first
+&lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;button&gt; — not just &lt;div&gt;s
+
+// 2. ARIA when semantic HTML isn't enough
+&lt;div role="dialog" aria-modal="true" aria-labelledby="title"&gt;
+  &lt;h2 id="title"&gt;Confirm Delete&lt;/h2&gt;
+&lt;/div&gt;
+
+// 3. Keyboard navigation
+&lt;button onKeyDown={e => e.key === 'Enter' &amp;&amp; handleClick()}&gt;
+  Click me
+&lt;/button&gt;
+
+// 4. Focus management (e.g., after modal opens)
+useEffect(() => {
+  if (isOpen) modalRef.current?.focus();
+}, [isOpen]);
+
+// 5. Screen reader only text
+const srOnly = {
+  position: "absolute", width: 1, height: 1,
+  padding: 0, overflow: "hidden", clip: "rect(0,0,0,0)"
+};
+&lt;span style={srOnly}&gt;Loading results...&lt;/span&gt;
+
+// 6. Color contrast — WCAG AA: 4.5:1 for normal text</code></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="section-label">Advanced System Design</div>
+
+  <div class="accordion" id="acc-system-7">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Real-Time Features — WebSockets, SSE, Polling <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>Choose based on use case:</strong>
+          <ul>
+            <li><strong>Long Polling</strong> — client requests, server holds until data available, responds, client requests again. Simple, HTTP-compatible. High latency, server overhead.</li>
+            <li><strong>SSE (Server-Sent Events)</strong> — server pushes events over HTTP. One-directional (server→client). Simple, reconnects automatically, HTTP/2 multiplexed. Good for: live feeds, notifications, dashboards.</li>
+            <li><strong>WebSockets</strong> — full-duplex bi-directional. Separate protocol. Persistent connection. Good for: chat, live collab, multiplayer, trading.</li>
+          </ul>
+        </div>
+        <div class="code-label">SSE — simplest real-time</div>
+        <pre><code class="language-javascript">// Client
+const evtSource = new EventSource("/api/live-feed");
+
+evtSource.onmessage = (e) => {
+  const data = JSON.parse(e.data);
+  updateUI(data);
+};
+
+evtSource.addEventListener("user-joined", (e) => { /* specific event */ });
+evtSource.onerror = () => evtSource.close();
+
+// React hook
+function useLiveFeed(url) {
+  const [events, setEvents] = useState([]);
+  useEffect(() => {
+    const source = new EventSource(url);
+    source.onmessage = (e) => setEvents(prev => [...prev, JSON.parse(e.data)]);
+    return () => source.close();
+  }, [url]);
+  return events;
+}</code></pre>
+
+        <div class="code-label">WebSocket with reconnection</div>
+        <pre><code class="language-javascript">function createSocket(url) {
+  let ws, reconnectTimer;
+
+  function connect() {
+    ws = new WebSocket(url);
+
+    ws.onopen    = () => console.log("Connected");
+    ws.onmessage = ({ data }) => handleMessage(JSON.parse(data));
+    ws.onclose   = () => {
+      console.log("Disconnected — reconnecting in 3s");
+      reconnectTimer = setTimeout(connect, 3000);
+    };
+  }
+
+  connect();
+
+  return {
+    send:  (data) => ws.readyState === WebSocket.OPEN && ws.send(JSON.stringify(data)),
+    close: () => { clearTimeout(reconnectTimer); ws.close(); }
+  };
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-system-8">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'system')">
+      <div class="accordion-title">Frontend Observability — Logging, Error Tracking, Monitoring <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Observability</strong> in frontend means: knowing when something breaks in production before users report it. Three pillars: <strong>Error tracking</strong> (Sentry), <strong>Performance monitoring</strong> (Lighthouse CI, SpeedCurve), <strong>User analytics</strong> (events, funnels).</div>
+        <div class="code-label">Global error boundary + Sentry</div>
+        <pre><code class="language-tsx">import * as Sentry from "@sentry/react";
+
+Sentry.init({
+  dsn: process.env.REACT_APP_SENTRY_DSN,
+  environment: process.env.NODE_ENV,
+  tracesSampleRate: 0.1,  // 10% of transactions
+  integrations: [
+    new Sentry.BrowserTracing(),
+    new Sentry.Replay({ maskAllText: true }), // session replay
+  ],
+});
+
+// Wrap app with Sentry error boundary
+const App = Sentry.withProfiler(() => (
+  <Sentry.ErrorBoundary fallback={<ErrorPage />} showDialog>
+    <Router />
+  </Sentry.ErrorBoundary>
+));
+
+// Manual error capture
+try {
+  await riskyOperation();
+} catch (err) {
+  Sentry.captureException(err, {
+    tags: { feature: "checkout", step: "payment" },
+    user: { id: userId },
+  });
+}</code></pre>
+
+        <div class="code-label">Performance budget in CI</div>
+        <pre><code class="language-javascript">// lighthouse-ci — fail builds that regress performance
+// .lighthouserc.js
+module.exports = {
+  ci: {
+    assert: {
+      assertions: {
+        "categories:performance":    ["error", { minScore: 0.8 }],
+        "first-contentful-paint":    ["error", { maxNumericValue: 2000 }],
+        "largest-contentful-paint":  ["error", { maxNumericValue: 2500 }],
+        "cumulative-layout-shift":   ["error", { maxNumericValue: 0.1 }],
+        "total-bundle-size":         ["error", { maxNumericValue: 200000 }],
+      }
+    }
+  }
+};</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end System Design tab -->
+
+
+
+<!-- ==================== CSS ==================== -->
+<div id="tab-css" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">CSS — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="css-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="css-count">0 / 7 read</div>
+  </div>
+
+  <div class="section-label">Layout & Modern CSS</div>
+
+  <div class="accordion" id="acc-css-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">Flexbox — Complete Reference <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Flexbox</strong> is a one-dimensional layout system (row OR column). Items stretch, shrink, and wrap along a single axis. Master the container properties and item properties separately.</div>
+        <div class="code-label">Container properties</div>
+        <pre><code class="language-css">.container {
+  display: flex;
+
+  /* Main axis direction */
+  flex-direction: row;           /* row | row-reverse | column | column-reverse */
+
+  /* Wrap items when they overflow */
+  flex-wrap: wrap;               /* nowrap | wrap | wrap-reverse */
+
+  /* Shorthand */
+  flex-flow: row wrap;
+
+  /* Align along MAIN axis (horizontal in row) */
+  justify-content: space-between;
+  /* flex-start | flex-end | center | space-between | space-around | space-evenly */
+
+  /* Align along CROSS axis (vertical in row) */
+  align-items: center;
+  /* stretch | flex-start | flex-end | center | baseline */
+
+  /* Align WRAPPED lines */
+  align-content: flex-start;
+
+  /* Gap between items */
+  gap: 1rem;
+  column-gap: 2rem; row-gap: 0.5rem;
+}</code></pre>
+
+        <div class="code-label">Item properties</div>
+        <pre><code class="language-css">.item {
+  /* How much the item GROWS relative to siblings */
+  flex-grow: 1;    /* 0 = don't grow, 1+ = grow proportionally */
+
+  /* How much the item SHRINKS when space is tight */
+  flex-shrink: 0;  /* 0 = never shrink */
+
+  /* Default size before grow/shrink */
+  flex-basis: 200px; /* or auto, 0, 50% */
+
+  /* Shorthand: grow shrink basis */
+  flex: 1 1 auto;  /* flex: 1 = flex: 1 1 0  */
+  flex: none;      /* flex: 0 0 auto (rigid) */
+
+  /* Override container's align-items for this item */
+  align-self: flex-end;
+
+  /* Visual order (doesn't change DOM order) */
+  order: 2;
+}
+
+/* Classic patterns */
+/* 1. Equal-width columns */
+.col { flex: 1; }
+
+/* 2. Sidebar + main */
+.sidebar { flex: 0 0 250px; }  /* fixed width */
+.main    { flex: 1; }           /* takes rest */
+
+/* 3. Center everything */
+.center { display: flex; justify-content: center; align-items: center; }</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-css-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">CSS Grid — Two-Dimensional Layouts <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>CSS Grid</strong> is a two-dimensional layout system (rows AND columns simultaneously). Better than Flexbox when you need precise control over both axes — dashboards, card grids, magazine layouts.</div>
+        <div class="code-label">Grid container</div>
+        <pre><code class="language-css">.grid {
+  display: grid;
+
+  /* Define columns */
+  grid-template-columns: 250px 1fr 1fr;          /* fixed + fractional */
+  grid-template-columns: repeat(3, 1fr);          /* 3 equal columns */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* responsive! */
+
+  /* Define rows */
+  grid-template-rows: auto 1fr auto;              /* header + main + footer */
+
+  /* Named areas */
+  grid-template-areas:
+    "header header header"
+    "sidebar main   main"
+    "footer footer footer";
+
+  gap: 1rem;
+  row-gap: 2rem; column-gap: 1rem;
+
+  /* Align ALL items in their cells */
+  justify-items: start;  /* start | end | center | stretch */
+  align-items: center;
+
+  /* Align the whole grid in the container */
+  justify-content: center;
+  align-content: start;
+}</code></pre>
+
+        <div class="code-label">Grid items — placement</div>
+        <pre><code class="language-css">/* Place by line numbers */
+.header { grid-column: 1 / 4; }          /* span all 3 columns */
+.header { grid-column: 1 / -1; }         /* span to last line */
+.main   { grid-column: 2 / 4; grid-row: 2 / 3; }
+
+/* Span shorthand */
+.featured { grid-column: span 2; }       /* span 2 columns */
+.tall     { grid-row: span 3; }          /* span 3 rows */
+
+/* Named areas */
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+
+/* Override alignment for single item */
+.special { justify-self: end; align-self: start; }</code></pre>
+
+        <div class="code-label">Responsive grid — most useful pattern</div>
+        <pre><code class="language-css">/* Auto-responsive: fills with columns of at least 250px */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+/* No media queries needed — automatically wraps to fewer columns */
+
+/* Holy Grail layout */
+.page {
+  display: grid;
+  grid-template: auto 1fr auto / 200px 1fr;
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+  min-height: 100vh;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-css-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">CSS Custom Properties (Variables) &amp; Design Tokens <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>CSS Custom Properties</strong> (--name) are live variables in the cascade — they inherit, can be changed by JS, and can be overridden at any scope. They're the foundation of design token systems and theming.</div>
+        <div class="code-label">Design token system</div>
+        <pre><code class="language-css">/* Base tokens — defined on :root */
+:root {
+  /* Primitive tokens */
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --space-4: 1rem;
+  --space-8: 2rem;
+  --radius-md: 8px;
+
+  /* Semantic tokens — reference primitives */
+  --color-primary:        var(--color-blue-500);
+  --color-primary-hover:  var(--color-blue-600);
+  --color-background:     #ffffff;
+  --color-text:           #0f172a;
+  --color-border:         #e2e8f0;
+}
+
+/* Dark theme override */
+[data-theme="dark"] {
+  --color-background: #0f172a;
+  --color-text:       #e2e8f0;
+  --color-border:     #1e293b;
+}
+
+/* Component uses semantic tokens — works in both themes */
+.button {
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-8);
+}
+.button:hover { background: var(--color-primary-hover); }</code></pre>
+
+        <div class="code-label">Manipulating via JavaScript</div>
+        <pre><code class="language-javascript">// Read CSS variable
+getComputedStyle(document.documentElement)
+  .getPropertyValue('--color-primary'); // "#3b82f6"
+
+// Set CSS variable (affects all elements using it)
+document.documentElement.style.setProperty('--color-primary', '#ef4444');
+
+// React: toggle theme
+function useTheme() {
+  const [theme, setTheme] = useState('light');
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+  return { theme, toggle: () => setTheme(t => t === 'light' ? 'dark' : 'light') };
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-css-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">CSS Animations &amp; Transitions <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Transitions</div>
+        <pre><code class="language-css">/* Transition: property duration easing delay */
+.button {
+  background: blue;
+  transform: scale(1);
+  transition:
+    background 200ms ease,
+    transform  150ms ease-out;
+}
+
+.button:hover {
+  background: darkblue;
+  transform: scale(1.05);
+}
+
+/* Performance: only animate transform & opacity — GPU-composited */
+/* Animating width, height, top, left forces layout recalculation (slow) */
+.GOOD { transition: transform 200ms, opacity 200ms; }
+.BAD  { transition: width 200ms, left 200ms; }</code></pre>
+
+        <div class="code-label">Keyframe animations</div>
+        <pre><code class="language-css">@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 400ms ease-out forwards;
+}
+
+/* Staggered entrance */
+.card:nth-child(1) { animation-delay: 0ms; }
+.card:nth-child(2) { animation-delay: 100ms; }
+.card:nth-child(3) { animation-delay: 200ms; }
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  animation: spin 1s linear infinite;
+  will-change: transform; /* hint browser to use GPU */
+}</code></pre>
+
+        <div class="code-label">View Transitions API (modern)</div>
+        <pre><code class="language-javascript">// Animate between page/state transitions with zero JS animation code
+document.startViewTransition(async () => {
+  // Make DOM change here
+  await navigateTo('/new-page');
+});
+
+// CSS controls the animation
+::view-transition-old(root) {
+  animation: slide-out 300ms ease;
+}
+::view-transition-new(root) {
+  animation: slide-in 300ms ease;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-css-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">Modern CSS — Container Queries, :has(), Layers <span class="badge badge-purple">Advanced</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Container Queries</strong> let components respond to their <strong>parent's size</strong> instead of the viewport. <strong>:has()</strong> is the "parent selector" — select elements based on their children. <strong>CSS Cascade Layers</strong> give you explicit control over specificity.</div>
+        <div class="code-label">Container Queries</div>
+        <pre><code class="language-css">/* 1. Define containment on the parent */
+.card-wrapper {
+  container-type: inline-size;
+  container-name: card;
+}
+
+/* 2. Query the container size */
+@container card (min-width: 400px) {
+  .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .card__image { width: 120px; }
+}
+
+/* Now the card layout changes based on ITS container, not viewport */</code></pre>
+
+        <div class="code-label">:has() selector — parent selector</div>
+        <pre><code class="language-css">/* Style form when it has an invalid input */
+form:has(input:invalid) {
+  border: 2px solid red;
+}
+
+/* Style label when its input is focused */
+label:has(+ input:focus) {
+  color: blue;
+  font-weight: bold;
+}
+
+/* Card with image vs without */
+.card:has(img) {
+  grid-template-rows: auto 1fr;
+}
+
+/* Navigation with dropdown — style parent */
+nav li:has(> .dropdown:hover) > a {
+  color: var(--color-primary);
+}</code></pre>
+
+        <div class="code-label">CSS Cascade Layers</div>
+        <pre><code class="language-css">/* Explicit layer order — later = higher priority */
+@layer reset, base, components, utilities;
+
+@layer reset {
+  * { margin: 0; padding: 0; }
+}
+
+@layer components {
+  .button { background: blue; color: white; }
+}
+
+@layer utilities {
+  /* Always wins over components */
+  .text-red { color: red !important; }
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-css-6">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">CSS Specificity &amp; the Cascade <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Specificity</strong> determines which CSS rule wins when multiple rules target the same element. It's a scoring system: inline styles &gt; IDs &gt; classes/attributes/pseudo-classes &gt; elements/pseudo-elements.</div>
+        <div class="code-label">Specificity scoring</div>
+        <pre><code class="language-css">/*           (inline, ID, class, element) */
+p              /* (0, 0, 0, 1) */
+.button        /* (0, 0, 1, 0) */
+#header        /* (0, 1, 0, 0) */
+style=""       /* (1, 0, 0, 0) */
+
+/* Examples */
+p.intro        /* (0, 0, 1, 1) = 11 */
+#nav .link     /* (0, 1, 1, 0) = 110 */
+.a .b .c .d    /* (0, 0, 4, 0) = 040 */
+
+/* :is(), :not(), :has() take specificity of their most specific arg */
+:is(#id, .class) /* (0, 1, 0, 0) — inherits #id's specificity */
+:where(.class)   /* (0, 0, 0, 0) — always zero specificity! Great for resets */
+
+/* Cascade order (later = higher priority when equal specificity): */
+/* 1. User agent (browser defaults)                                 */
+/* 2. User styles                                                   */
+/* 3. Author styles (your CSS)                                      */
+/* 4. !important reverses the order                                 */</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-css-7">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'css')">
+      <div class="accordion-title">CSS Positioning &amp; Stacking Contexts <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Positioning</div>
+        <pre><code class="language-css">/* static — default, no top/right/bottom/left effect */
+.normal { position: static; }
+
+/* relative — offset from NORMAL position, creates stacking context */
+.shifted { position: relative; top: 10px; left: 20px; }
+
+/* absolute — removed from flow, positioned relative to nearest
+   positioned ancestor (position != static) */
+.tooltip {
+  position: absolute;
+  top: 100%; left: 0;  /* below its relative parent */
+}
+
+/* fixed — relative to viewport, stays on scroll */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+
+/* sticky — scrolls until it hits offset, then sticks */
+.section-header {
+  position: sticky;
+  top: 60px; /* sticks 60px from top */
+  z-index: 10;
+}</code></pre>
+
+        <div class="code-label">Stacking context &amp; z-index</div>
+        <pre><code class="language-css">/* Stacking context is created by:
+   - position: relative/absolute/fixed/sticky + z-index != auto
+   - opacity < 1
+   - transform, filter, will-change
+   - isolation: isolate  ← most explicit way
+*/
+
+/* z-index only competes WITHIN the same stacking context */
+.modal-overlay {
+  position: fixed;
+  z-index: 1000;
+  isolation: isolate; /* create new stacking context for children */
+}
+
+/* Children z-index is scoped to .modal-overlay context */
+.modal-overlay .backdrop { z-index: 1; }
+.modal-overlay .dialog   { z-index: 2; }
+/* These won't conflict with anything outside .modal-overlay */</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end CSS tab -->
+
+
+<!-- ==================== CI/CD & CLOUD ==================== -->
+<div id="tab-cicd" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">CI/CD & Cloud — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="cicd-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="cicd-count">0 / 5 read</div>
+  </div>
+
+  <div class="accordion" id="acc-cicd-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'cicd')">
+      <div class="accordion-title">CI/CD Pipeline — Concepts &amp; GitHub Actions <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>CI (Continuous Integration)</strong> — automatically build and test every commit. <strong>CD (Continuous Delivery/Deployment)</strong> — automatically deploy passing builds to staging or production.</div>
+        <div class="code-label">GitHub Actions workflow for a React app</div>
+        <pre><code class="language-yaml">name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm" }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run type-check
+      - run: npm test -- --coverage
+      - run: npm run build
+
+  deploy-staging:
+    needs: test
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run build
+      - name: Deploy to staging
+        run: |
+          aws s3 sync ./dist s3://${{ secrets.STAGING_BUCKET }} --delete
+          aws cloudfront create-invalidation --distribution-id ${{ secrets.CF_ID }} --paths "/*"</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-cicd-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'cicd')">
+      <div class="accordion-title">Kubernetes — Core Concepts for Frontend <span class="badge badge-blue">Know Concepts</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>Key concepts to know as a frontend lead:</strong>
+          <ul>
+            <li><strong>Pod</strong> — smallest deployable unit, runs 1+ containers</li>
+            <li><strong>Deployment</strong> — manages replicas of pods, handles rolling updates and rollbacks</li>
+            <li><strong>Service</strong> — stable network endpoint to access pods (ClusterIP, NodePort, LoadBalancer)</li>
+            <li><strong>Ingress</strong> — HTTP routing rules, maps URLs to services. Your frontend app lives behind an Ingress.</li>
+            <li><strong>ConfigMap</strong> — store non-sensitive config (API URLs, feature flags)</li>
+            <li><strong>Secret</strong> — store sensitive data (API keys) — base64 encoded</li>
+            <li><strong>HPA (Horizontal Pod Autoscaler)</strong> — scale pods based on CPU/memory</li>
+          </ul>
+        </div>
+        <div class="code-label">Deployment for a frontend app</div>
+        <pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: frontend }
+  template:
+    metadata:
+      labels: { app: frontend }
+    spec:
+      containers:
+        - name: frontend
+          image: myregistry/frontend:v1.2.3
+          ports: [{ containerPort: 80 }]
+          env:
+            - name: REACT_APP_API_URL
+              valueFrom:
+                configMapKeyRef: { name: app-config, key: api-url }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits:   { cpu: "500m", memory: "512Mi" }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend-ingress
+spec:
+  rules:
+    - host: app.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend-svc, port: { number: 80 } }</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-cicd-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'cicd')">
+      <div class="accordion-title">Docker — Containerizing a Frontend App <span class="badge badge-blue">Know Concepts</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Multi-stage Dockerfile for React</div>
+        <pre><code class="language-dockerfile"># Stage 1: Build
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci                    # install deps
+COPY . .
+RUN npm run build             # create /app/dist
+
+# Stage 2: Serve (nginx — much smaller image)
+FROM nginx:alpine
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/nginx.conf
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+
+# Why multi-stage: builder image is ~1GB, nginx image is ~25MB</code></pre>
+
+        <div class="code-label">nginx.conf for React SPA</div>
+        <pre><code class="language-nginx">server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Handle React Router — serve index.html for all routes
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Cache static assets aggressively
+    location ~* \.(js|css|png|jpg|svg|woff2)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-cicd-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'cicd')">
+      <div class="accordion-title">Testing Strategy — Unit, Integration, E2E <span class="badge badge-red">Critical</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>Testing pyramid (bottom to top = more to fewer tests):</strong>
+          <ul>
+            <li><strong>Unit tests</strong> — test single function/component in isolation. Fast, cheap. Jest + React Testing Library.</li>
+            <li><strong>Integration tests</strong> — test multiple units together. API + component interaction. MSW for mocking.</li>
+            <li><strong>E2E tests</strong> — test full user flow in real browser. Slow, expensive but high confidence. Playwright/Cypress.</li>
+          </ul>
+        </div>
+        <div class="code-label">React Testing Library — best practices</div>
+        <pre><code class="language-tsx">import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+
+// Query priority: getByRole > getByLabelText > getByPlaceholderText > getByText
+// AVOID: getByTestId (last resort)
+
+describe("LoginForm", () => {
+  it("shows error when submitting empty form", async () => {
+    render(&lt;LoginForm onSubmit={jest.fn()} /&gt;);
+
+    // Simulate user interaction (not just events)
+    await userEvent.click(screen.getByRole("button", { name: /submit/i }));
+
+    expect(screen.getByText(/email is required/i)).toBeInTheDocument();
+  });
+
+  it("calls onSubmit with credentials", async () => {
+    const mockSubmit = jest.fn();
+    render(&lt;LoginForm onSubmit={mockSubmit} /&gt;);
+
+    await userEvent.type(screen.getByLabelText(/email/i), "test@test.com");
+    await userEvent.type(screen.getByLabelText(/password/i), "secret123");
+    await userEvent.click(screen.getByRole("button", { name: /submit/i }));
+
+    await waitFor(() => {
+      expect(mockSubmit).toHaveBeenCalledWith({
+        email: "test@test.com", password: "secret123"
+      });
+    });
+  });
+});</code></pre>
+
+        <div class="code-label">Testing custom hooks</div>
+        <pre><code class="language-tsx">import { renderHook, act } from "@testing-library/react";
+
+test("useCounter increments correctly", () => {
+  const { result } = renderHook(() => useCounter(0));
+
+  expect(result.current.count).toBe(0);
+
+  act(() => result.current.increment());
+  expect(result.current.count).toBe(1);
+});</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-cicd-5">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'cicd')">
+      <div class="accordion-title">Deployment Strategies — Blue/Green, Canary, Rolling <span class="badge badge-blue">Know Concepts</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>Deployment strategies (explain these confidently in interviews):</strong>
+          <ul>
+            <li><strong>Rolling update</strong> — replace pods one by one. Zero downtime. Default in K8s. If new version has a bug, some users get it.</li>
+            <li><strong>Blue/Green</strong> — two identical environments. Switch traffic instantly. Easy rollback. Doubles infrastructure cost temporarily.</li>
+            <li><strong>Canary</strong> — route small % of traffic (5%) to new version. Monitor errors. Gradually increase. Safest for large systems.</li>
+            <li><strong>Feature flags</strong> — deploy code dark (off). Enable for specific users/cohorts. Decouple deployment from release.</li>
+          </ul>
+        </div>
+        <div class="code-label">Feature flags example</div>
+        <pre><code class="language-javascript">// Simple feature flag service
+const flags = await flagService.getFlags(user.id);
+
+// In component
+function Dashboard() {
+  const { flags } = useFeatureFlags();
+
+  return (
+    &lt;div&gt;
+      {flags.newDashboard ? &lt;NewDashboard /&gt; : &lt;OldDashboard /&gt;}
+    &lt;/div&gt;
+  );
+}
+
+// This decouples: code ships Monday, feature releases Friday
+// Can rollback without a deployment</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end CI/CD tab -->
+
+
+<!-- ==================== LEADERSHIP ==================== -->
+<div id="tab-lead" class="tab-content">
+
+  <div class="progress-bar-wrap">
+    <div class="progress-info">
+      <div class="progress-title">Leadership — Topic Progress</div>
+      <div class="progress-track"><div class="progress-fill" id="lead-progress" style="width:0%"></div></div>
+    </div>
+    <div class="progress-count" id="lead-count">0 / 4 read</div>
+  </div>
+
+  <div class="section-label">Reframing Your Experience</div>
+
+  <div class="accordion" id="acc-lead-1">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'lead')">
+      <div class="accordion-title">Framing Solo Dev Experience as Leadership <span class="badge badge-red">Must Prep</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="def-block"><strong>Key insight:</strong> As the only engineer reporting to a CEO, you didn't just code — you owned every decision. That IS technical leadership. Frame it that way.</div>
+        <div class="explain-block">
+          <strong>Reframing your experience:</strong>
+          <ul>
+            <li>"I was the sole developer" → "I owned the complete technical architecture and all engineering decisions"</li>
+            <li>"I had no team" → "I collaborated directly with the CEO and stakeholders to translate business requirements into technical specs"</li>
+            <li>"I chose libraries" → "I evaluated and selected the technology stack, making build-vs-buy decisions"</li>
+            <li>"I wrote code" → "I established coding standards, documentation practices, and architectural patterns for the codebase"</li>
+            <li>"I fixed bugs" → "I identified systemic issues and automated recurring remediation to improve operational stability"</li>
+          </ul>
+          <strong>What you DO have that others don't:</strong>
+          <ul>
+            <li>Full ownership experience — no one to blame, no one to ask</li>
+            <li>Business context — reporting to CEO means you understand impact, not just tickets</li>
+            <li>End-to-end visibility — you saw code go from idea to production</li>
+            <li>Decision-making under uncertainty — no senior dev to validate your choices</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-lead-2">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'lead')">
+      <div class="accordion-title">STAR Stories — Prepare These 5 <span class="badge badge-red">Must Prep</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          <strong>STAR = Situation, Task, Action, Result.</strong> Prepare one story for each scenario:
+        </div>
+        <div class="code-label">Story 1 — Difficult technical decision</div>
+        <pre><code class="language-text">S: Our existing codebase was a large JavaScript app with no types,
+   causing frequent runtime bugs and slow onboarding.
+T: Decide whether to migrate to TypeScript or continue JS.
+A: I did a spike migration of 2 core modules, measured dev velocity,
+   analyzed the learning curve, and presented tradeoffs to the CEO.
+   Decided on incremental migration — new files in TS, old files as-is.
+R: Reduced type-related bugs by ~40% in migrated modules.
+   No disruption to feature delivery timeline.</code></pre>
+
+        <div class="code-label">Story 2 — Evaluating a vendor/tool (matches JD exactly)</div>
+        <pre><code class="language-text">S: We needed a data visualization library.
+T: Evaluate options: D3.js, Recharts, Chart.js, Highcharts.
+A: Built a proof-of-concept with each for our top 3 use cases.
+   Evaluated: bundle size, TypeScript support, customizability,
+   license cost, community health, and rendering performance.
+   Created a comparison doc with scoring matrix.
+R: Selected Recharts — best balance for our React app.
+   Saved $15k/year in licensing vs Highcharts.
+   Decision adopted without debate — clear documentation built trust.</code></pre>
+
+        <div class="code-label">Story 3 — Improving operational stability (matches JD)</div>
+        <pre><code class="language-text">S: We had recurring deployment failures due to env config mismatches.
+T: Eliminate manual errors in deployment process.
+A: Automated config validation as a pre-deploy step.
+   Created a schema for all environment variables using Zod,
+   added it to the CI pipeline — fails fast with clear errors.
+R: Zero config-related deployment failures in 6 months after.
+   Onboarding a new environment went from 2 hours to 20 minutes.</code></pre>
+
+        <div class="code-label">Story 4 — Handling ambiguity / disagreement</div>
+        <pre><code class="language-text">S: CEO wanted a feature "done in 2 days" that would take 2 weeks.
+T: Manage expectations without blocking business needs.
+A: Broke the feature into a minimal version (2 days) and full version (2 weeks).
+   Clearly documented what was included/excluded in each.
+   CEO chose the minimal version — launched on time.
+R: Feature shipped as promised. Full version delivered 3 weeks later.
+   Established a pattern of scoping discussions before commitments.</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-lead-3">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'lead')">
+      <div class="accordion-title">Communities of Practice — What to Say <span class="badge badge-amber">Important</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="explain-block">
+          The JD says "leads communities of practice." You haven't done this formally. Here's how to address it:
+          <ul>
+            <li>Talk about any documentation, wikis, or guides you've written — "I maintained a technical decisions log (ADRs) that served as the institutional knowledge for the project"</li>
+            <li>Mention your habit of evaluating and sharing new tools — "I regularly evaluate emerging technologies and have done comparisons of Vite vs Webpack, Zustand vs Redux Toolkit"</li>
+            <li>Show intent — "I believe in knowledge sharing — I've given internal demos and plan to formalize this as lunch-and-learns in a team setting"</li>
+            <li>Reference this prep — "I stay current with TC39 proposals, React RFCs, and the state of CSS"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="acc-lead-4">
+    <div class="accordion-header" onclick="toggleAccordion(this.closest('.accordion'),'lead')">
+      <div class="accordion-title">Common Interview Questions — Quick Answers <span class="badge badge-red">Must Prep</span></div>
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-content">
+        <div class="code-label">Q: "How do you approach code reviews?"</div>
+        <pre><code class="language-text">A: I focus on three things — correctness, maintainability, and knowledge transfer.
+I ask: does this work? will someone understand this in 6 months? is there a simpler way?
+I avoid nitpicking style (that's what linters/formatters are for).
+I leave positive comments too — call out good patterns.
+For major issues, I prefer a quick call over long comment threads.</code></pre>
+
+        <div class="code-label">Q: "How do you mentor junior developers?"</div>
+        <pre><code class="language-text">A: I lean on the "teach, then watch, then support" model.
+First, I explain the why — not just what to do, but why that's the right approach.
+Then I let them attempt it and review their work with questions, not answers:
+"What would happen if X?" rather than "you should do Y".
+I also proactively share resources — articles, code examples — related to what they're working on.</code></pre>
+
+        <div class="code-label">Q: "Where do you see frontend engineering going?"</div>
+        <pre><code class="language-text">A: A few trends I'm watching closely:
+1. React Server Components shift the rendering model fundamentally — the mental model of 
+   "client vs server" is being rebuilt.
+2. AI-assisted development is real — but the engineer who understands the fundamentals 
+   will get 10x more out of AI tools than one who doesn't.
+3. Web Platform catching up — CSS Grid/Container Queries/View Transitions mean less JS 
+   for layout and animation.
+4. Edge computing — Cloudflare Workers, Vercel Edge Functions blur the line between 
+   static and dynamic.</code></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Leadership tab -->
+
+</div><!-- main -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  hljs.highlightAll();
+  updateProgress("js", 9);
+  updateProgress("ts", 7);
+  updateProgress("react", 8);
+  updateProgress("node", 5);
+  updateProgress("system", 6);
+  updateProgress("cicd", 5);
+  updateProgress("lead", 4);
+});
+
+const readCounts = { js: 0, ts: 0, react: 0, node: 0, system: 0, cicd: 0, lead: 0, css: 0 };
+const totalCounts = { js: 13, ts: 10, react: 12, node: 5, system: 8, cicd: 5, lead: 4, css: 7 };
+const readItems = new Set();
+
+function toggleAccordion(el, tab) {
+  const isOpen = el.classList.contains("open");
+  el.classList.toggle("open");
+  if (!isOpen && !readItems.has(el.id)) {
+    readItems.add(el.id);
+    readCounts[tab] = Math.min(readCounts[tab] + 1, totalCounts[tab]);
+    const pct = Math.round((readCounts[tab] / totalCounts[tab]) * 100);
+    const bar = document.getElementById(`${tab}-progress`);
+    const cnt = document.getElementById(`${tab}-count`);
+    if (bar) bar.style.width = pct + "%";
+    if (cnt) cnt.textContent = `${readCounts[tab]} / ${totalCounts[tab]} read`;
+  }
+  setTimeout(() => hljs.highlightAll(), 10);
+}
+
+function updateProgress(tab, total) {
+  totalCounts[tab] = total;
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+  setTimeout(() => hljs.highlightAll(), 50);
+}
+
+function handleSearch(query) {
+  const q = query.toLowerCase().trim();
+  const allAccordions = document.querySelectorAll(".accordion");
+  const allSectionLabels = document.querySelectorAll(".section-label");
+
+  if (!q) {
+    allAccordions.forEach(a => a.classList.remove("search-hidden"));
+    allSectionLabels.forEach(l => l.classList.remove("search-hidden"));
+    return;
+  }
+
+  // Show all tabs during search
+  document.querySelectorAll(".tab-content").forEach(t => t.classList.add("active"));
+
+  allAccordions.forEach(acc => {
+    const text = acc.textContent.toLowerCase();
+    acc.classList.toggle("search-hidden", !text.includes(q));
+  });
+}
+</script>
+</body>
+</html>
